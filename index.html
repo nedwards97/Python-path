@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A complete Python course, from your first line of code to expert level.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Python Path">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Python Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm, premium study app: quiet chrome, the material in front.
+IDEA: a well-made textbook crossed with a code editor; one reading column, tools at the edges.
+PICTURE: the lesson itself and its live editor; the dashboard's progress rings.
+COLOUR and TYPE: warm neutral paper, ink text, Python blue for action, Python gold for progress; Inter and JetBrains Mono.
+LAYOUT: sidebar outline on desktop, drawer and bottom tabs on phones, a 720px reading column, a contents rail on wide screens.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f3,#0d0f12);--surface:light-dark(#ffffff,#15181d);--surface2:light-dark(#f0f0ec,#1b1f25);--hover:light-dark(#ebebe6,#20252c);
+--ink:light-dark(#17191c,#e9ebee);--ink2:light-dark(#3b4048,#c4c9d0);--muted:light-dark(#6a7079,#8e96a1);--line:light-dark(#e3e3de,#252a31);--line2:light-dark(#d4d4ce,#323843);
+--accent:light-dark(#2d63ad,#78a9f5);--accent-hover:light-dark(#24518f,#94bbf7);--accent-ink:light-dark(#ffffff,#0d1117);--accent-soft:light-dark(#e9f0fa,#18263a);
+--gold:#e8b931;--gold-soft:light-dark(#fbf3dc,#2d2612);
+--good:light-dark(#18794b,#52c98c);--good-soft:light-dark(#e8f5ee,#132a1f);--bad:light-dark(#bf3b2c,#ff8a78);--bad-soft:light-dark(#fbedea,#34191a);
+--ed-bg:light-dark(#fbfbf9,#0f1216);--ed-line:light-dark(#e6e6e0,#222730);--ed-ink:light-dark(#1f2328,#d8dee6);--ed-gutter:light-dark(#a3a8af,#4d5562);
+--t-k:light-dark(#a3216b,#ff7ab2);--t-s:light-dark(#1f7a3d,#9fd88a);--t-n:light-dark(#b25c00,#f6b26b);--t-c:light-dark(#7d8590,#6b7480);--t-b:light-dark(#2d63ad,#7cc2ff);--t-f:light-dark(#6f42c1,#c9a7ff);--t-d:light-dark(#9a6700,#e6c06a);
+--r:12px;--r-sm:8px;--shadow:0 1px 2px rgb(0 0 0/.04),0 4px 16px rgb(0 0 0/.05);--shadow-lg:0 12px 48px rgb(0 0 0/.18);
+--read:17px;--side:276px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none}
+code,pre,kbd,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:transform .25s ease}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 18px 12px;font-weight:700;font-size:16px;color:var(--ink)}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2d63ad,#3d7bd0);display:grid;place-items:center;flex:none}
+.searchbtn{margin:4px 14px 10px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface2);color:var(--muted);cursor:pointer;text-align:left}
+.searchbtn kbd{margin-left:auto;font-size:11px;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;background:var(--surface)}
+.nav{padding:4px 10px;display:grid;gap:1px}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);color:var(--ink2);font-weight:500}
+.nav a:hover{background:var(--hover)}.nav a.on{background:var(--accent-soft);color:var(--accent)}
+.nav a .badge{margin-left:auto;font-size:11px;font-weight:600;background:var(--bad);color:#fff;border-radius:10px;padding:0 7px;line-height:18px}
+.outline{flex:1;overflow:auto;padding:14px 10px;border-top:1px solid var(--line);margin-top:10px}
+.outline-h{display:flex;align-items:center;gap:6px;padding:0 6px 8px}
+.outline-h select{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 6px;font-size:13px;font-weight:600}
+.ol-item{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;color:var(--ink2);font-size:13.5px;line-height:1.35}
+.ol-item:hover{background:var(--hover)}.ol-item.on{background:var(--surface2);color:var(--ink);font-weight:600}
+.ol-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);flex:none;display:grid;place-items:center}
+.ol-item.done .ol-dot{background:var(--good);border-color:var(--good)}
+.ol-item.done .ol-dot svg{width:10px;height:10px;stroke:#fff;stroke-width:3}
+.side-foot{border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.side-foot b{color:var(--ink);font-size:15px;display:block}
+.main{margin-left:var(--side);min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:10px;padding:0 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.crumbs{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs b{color:var(--ink);font-weight:600}
+.pystat{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pystat i{width:7px;height:7px;border-radius:50%;background:var(--gold)}.pystat.ok i{background:var(--good)}.pystat.err i{background:var(--bad)}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:transparent;cursor:pointer;color:var(--ink2)}
+.iconbtn:hover{background:var(--hover)}
+.menubtn{display:none}
+.readbar{position:fixed;top:0;left:var(--side);right:0;height:2px;z-index:25;pointer-events:none}.readbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s}
+.page{width:100%;max-width:1180px;margin:0 auto;padding:28px 32px 120px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.page.with-toc{grid-template-columns:minmax(0,720px) 200px;justify-content:center}
+.col{max-width:720px;width:100%;margin:0 auto}
+.page.wide .col{max-width:1000px}
+.scrim{display:none}
+.tabbar{display:none}
+
+/* type */
+h1{font-size:clamp(28px,4vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;line-height:1.25;margin:44px 0 12px;font-weight:650}
+h3{font-size:16.5px;margin:22px 0 8px;font-weight:650}
+.lede{font-size:17px;color:var(--muted);margin:0 0 24px;max-width:62ch}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+.chip.blue{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip.gold{background:var(--gold-soft);color:light-dark(#8a6400,#e8c560);border-color:transparent}
+.chip.good{background:var(--good-soft);color:var(--good);border-color:transparent}
+.note{font-size:13.5px;color:var(--muted)}
+.prose{font-size:var(--read);line-height:1.7;color:var(--ink)}
+.prose p,.prose li{max-width:68ch}.prose ul,.prose ol{padding-left:22px}.prose li{margin:5px 0}
+.prose h3{font-size:calc(var(--read) + 1px)}
+.prose code{font-size:.86em;background:var(--surface2);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+.prose table{border-collapse:collapse;width:100%;margin:14px 0;font-size:calc(var(--read) - 2px);display:block;overflow-x:auto}
+.prose td,.prose th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.prose th{font-weight:600;color:var(--muted);font-size:13px}
+.prose pre{position:relative}
+.codeblock{position:relative;margin:14px 0;border:1px solid var(--ed-line);border-radius:var(--r);background:var(--ed-bg);overflow:hidden}
+.codeblock pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.6;color:var(--ed-ink);background:none;border:0}
+.codeblock pre code{background:none;border:0;padding:0;font-size:inherit}
+.copybtn{position:absolute;top:8px;right:8px;opacity:0;transition:opacity .15s;font-size:12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--muted)}
+.codeblock:hover .copybtn,.copybtn:focus-visible{opacity:1}
+.tk{color:var(--t-k)}.ts{color:var(--t-s)}.tn{color:var(--t-n)}.tc{color:var(--t-c);font-style:italic}.tb{color:var(--t-b)}.tf{color:var(--t-f)}.td{color:var(--t-d)}
+
+/* components */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .05s}
+.btn:hover{background:var(--accent-hover)}.btn:active{transform:translateY(1px)}
+.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line2)}.btn.sec:hover{background:var(--hover)}
+.btn.ghost{background:transparent;color:var(--ink2)}.btn.ghost:hover{background:var(--hover)}
+.btn.gold{background:var(--gold);color:#1d1600}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.bar{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--accent);transition:width .4s}
+.bar.gold i{background:var(--gold)}
+.stat{padding:16px 18px}.stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+.stat .ic{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;margin-bottom:10px;background:var(--surface2);color:var(--ink2)}
+.ring{--p:0;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;flex:none}
+.ring span{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:12px;font-weight:700}
+.ring.gold{background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--surface2) 0)}
+.lvl{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r);color:var(--ink);border:1px solid var(--line);background:var(--surface)}
+.lvl:hover{border-color:var(--line2);background:var(--hover)}
+.lvl .t{font-weight:600}.lvl .d{font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:24px;border-radius:16px;background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%);border:1px solid var(--line)}
+.hero h2{margin:4px 0 6px;font-size:22px}
+.callout{border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);background:var(--surface2);font-size:15px}
+.callout.good{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.callout.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.callout.blue{background:var(--accent-soft);border-color:transparent}
+.callout strong{display:block;margin-bottom:2px}
+.callout .mono{font-size:13px;opacity:.85;margin-top:6px;white-space:pre-wrap}
+.sect{scroll-margin-top:80px}
+.sect-h{display:flex;align-items:center;gap:10px;margin:48px 0 14px}
+.sect-h h2{margin:0}
+.sect-h .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);flex:none}
+dl.terms{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+dl.terms dt,dl.terms dd{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);margin:0}
+dl.terms dt{font-weight:600;font-family:"JetBrains Mono",monospace;font-size:13.5px;padding-top:12px}
+dl.terms dd{color:var(--ink2);font-size:15px}
+ul.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+ul.checks li svg{margin-top:3px}
+ul.checks.warn li svg{color:var(--bad)}ul.checks.ok li svg{color:var(--good)}
+textarea.notes{width:100%;min-height:110px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;resize:vertical;font-size:15px;line-height:1.55}
+.tasks{border-left:3px solid var(--gold);padding-left:16px}
+
+/* editor */
+.ed{border:1px solid var(--ed-line);border-radius:var(--r);background:var(--ed-bg);overflow:hidden;margin:14px 0 0}
+.ed-top{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--ed-line);font-size:12.5px;color:var(--muted)}
+.ed-top .fname{font-family:"JetBrains Mono",monospace;margin-right:auto}
+.ed-body{position:relative;display:flex;font:14.5px/1.6 "JetBrains Mono",monospace}
+.ed-gut{padding:12px 8px 12px 0;min-width:40px;text-align:right;color:var(--ed-gutter);user-select:none;white-space:pre;font:inherit;border-right:1px solid var(--ed-line)}
+.ed-area{position:relative;flex:1;overflow:hidden}
+.ed-area pre,.ed-area textarea{margin:0;padding:12px 14px;font:inherit;white-space:pre;tab-size:4;border:0;letter-spacing:0}
+.ed-area pre{position:absolute;inset:0;pointer-events:none;color:var(--ed-ink);overflow:hidden}
+.ed-area textarea{position:relative;display:block;width:100%;min-height:96px;background:transparent;color:transparent;caret-color:var(--ink);resize:none;outline:none;overflow-x:auto;overflow-y:hidden}
+.ed-area textarea::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);color:transparent}
+.ed-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-top:1px solid var(--ed-line)}
+.ed-foot .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.stdin{border-top:1px solid var(--ed-line);font-size:13px}
+.stdin summary{padding:8px 14px;cursor:pointer;color:var(--muted)}
+.stdin textarea{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:64px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:8px 10px;font:13.5px/1.5 "JetBrains Mono",monospace;resize:vertical}
+.out{margin-top:10px;border-radius:var(--r);background:light-dark(#f2f2ef,#0a0c0f);border:1px solid var(--line);padding:12px 14px;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;max-height:380px;overflow:auto}
+.out:empty{display:none}
+.msg:empty{display:none}.msg{margin-top:10px}
+
+/* questions */
+.qcard{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:18px 18px 16px;margin:12px 0}
+.qnum{font-size:12px;font-weight:600;color:var(--muted);text-transform:none;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.qtext{font-size:16px;font-weight:500;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font-size:15px;line-height:1.45;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.opt .v{white-space:pre-wrap}
+.opt.mono .v{font-family:"JetBrains Mono",monospace;font-size:14px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}.opt.right .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.tin{display:flex;gap:8px;flex-wrap:wrap}
+.tin input{flex:1;min-width:180px;height:42px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--surface);padding:0 12px;font:15px "JetBrains Mono",monospace}
+.tin input.right{border-color:var(--good);background:var(--good-soft)}.tin input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:10px;font-size:14.5px}
+.fb:empty{display:none}
+
+/* quiz runner */
+.runner{max-width:720px;margin:0 auto}
+.runner-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.runner-top .bar{flex:1}
+.timer{font:600 14px "JetBrains Mono",monospace;padding:4px 10px;border-radius:8px;background:var(--surface2)}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.qnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.qnav button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line2);background:var(--surface);font-size:13px;cursor:pointer}
+.qnav button.ans{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.qnav button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.result{text-align:center;padding:32px 20px}
+.result .big{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.breakdown{display:grid;gap:8px;margin-top:20px;text-align:left}
+
+/* toc */
+.toc{position:sticky;top:84px;align-self:start;font-size:13px}
+.toc b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.toc button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0 5px 12px;border-left:2px solid var(--line);color:var(--muted);cursor:pointer}
+.toc button:hover{color:var(--ink)}.toc button.on{border-left-color:var(--accent);color:var(--ink);font-weight:600}
+
+/* palette, modal, toast */
+.overlay{position:fixed;inset:0;background:rgb(10 12 16/.45);z-index:60;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.overlay.open{display:flex}
+.palette{width:min(620px,100%);background:var(--surface);border-radius:14px;box-shadow:var(--shadow-lg);border:1px solid var(--line);overflow:hidden}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 18px;font-size:16px;outline:none}
+.pal-list{max-height:min(420px,60vh);overflow:auto;padding:6px}
+.pal-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.pal-item small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.pal-item.sel{background:var(--accent-soft)}
+.pal-empty{padding:20px;color:var(--muted);text-align:center}
+.modal{width:min(520px,100%);background:var(--surface);border-radius:14px;box-shadow:var(--shadow-lg);border:1px solid var(--line);padding:22px}
+.modal h3{margin-top:0}
+.modal textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:10px;font:12.5px/1.5 "JetBrains Mono",monospace}
+.toasts{position:fixed;right:20px;bottom:20px;z-index:70;display:grid;gap:8px}
+.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center;animation:tin .25s ease}
+.toast .xp{color:var(--gold);font-weight:700}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-sm);overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 14px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.list{display:grid;gap:8px}
+.lrow{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
+.lrow:hover{background:var(--hover)}
+.lrow .meta{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lrow.done .num{background:var(--good);color:#fff;border-color:var(--good)}
+.lrow .num{width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);flex:none}
+details.lv{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:12px}
+details.lv>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:14px;align-items:center}
+details.lv>summary::-webkit-details-marker{display:none}
+details.lv[open]>summary{border-bottom:1px solid var(--line)}
+details.lv .list{padding:12px}
+.obj{padding:10px 0;border-bottom:1px solid var(--line)}.obj b{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px}
+.obj a.chip{margin:3px 4px 3px 0}
+
+
+/* ---------- device tuning ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+a,button,summary,select,label{touch-action:manipulation}
+.nav a{position:relative}.nav a .ns{display:none}
+.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:960px){.stats4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.side{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left)}
+.topbar{padding-left:max(24px,env(safe-area-inset-right));padding-right:max(24px,env(safe-area-inset-right))}
+.keys{display:none;gap:6px;padding:8px;border-top:1px solid var(--ed-line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.keys::-webkit-scrollbar{display:none}
+.keys button{flex:none;min-width:40px;height:38px;padding:0 10px;border:1px solid var(--ed-line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px/1 "JetBrains Mono",monospace;cursor:pointer;box-shadow:0 1px 0 var(--line2)}
+.keys button:active{background:var(--accent-soft);color:var(--accent)}
+.keys button[data-k="⇥"],.keys button[data-k="⇤"]{min-width:52px;font-family:Inter,system-ui,sans-serif}
+.toast.update{cursor:pointer;border:0;font:inherit;text-align:left}
+
+/* touch screens: iPad, iPhone */
+@media (pointer:coarse){
+  .keys{display:flex}
+  .ed-foot .hint{display:none}
+  .btn{min-height:44px}
+  .iconbtn{width:44px;height:44px}
+  .nav a{padding:11px 10px}
+  .ol-item{padding:9px 8px}
+  .seg button{padding:10px 16px}
+  .lrow{padding:14px 16px}
+  .tabbar a{padding:6px 0}
+  .ed-area textarea,.ed-area pre{padding-top:14px;padding-bottom:14px}
+}
+/* MacBook: real keyboard, no key bar */
+@media (pointer:fine){.keys{display:none}}
+
+/* tablet: iPad portrait, iPad mini, iPad Pro portrait → slim icon rail */
+@media (min-width:701px) and (max-width:1099px){
+  :root{--side:84px}
+  .side{transform:none;visibility:visible;width:var(--side);transition:width .22s ease,box-shadow .22s}
+  body:not(.drawer) .side .bt,body:not(.drawer) .searchbtn kbd,body:not(.drawer) .outline,body:not(.drawer) .side-foot,body:not(.drawer) .nav a .nl{display:none}
+  body:not(.drawer) .brand{justify-content:center;padding:18px 0 10px}
+  body:not(.drawer) .searchbtn{margin:4px 14px 10px;justify-content:center;padding:10px 0}
+  body:not(.drawer) .nav{padding:4px 8px;gap:2px}
+  body:not(.drawer) .nav a{flex-direction:column;justify-content:center;gap:4px;padding:10px 0;font-size:11px;font-weight:500;text-align:center}
+  body:not(.drawer) .nav a .ns{display:block}
+  body:not(.drawer) .nav a svg.i{width:21px;height:21px}
+  body:not(.drawer) .nav a .badge{position:absolute;top:4px;right:10px;padding:0 5px;line-height:16px;font-size:10px}
+  body.drawer .side{width:300px;box-shadow:var(--shadow-lg)}
+  body.drawer .scrim{display:block;position:fixed;inset:0;z-index:29;background:rgb(0 0 0/.3)}
+  .main{margin-left:var(--side)}.readbar{left:var(--side)}
+  .menubtn{display:grid}
+  .page{padding:28px 36px 100px}
+  .tabbar{display:none}
+}
+
+@media (max-width:1279px){.page.with-toc{grid-template-columns:minmax(0,720px)}.toc{display:none}}
+@media (max-width:700px){
+  .side{transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+  body.drawer .side{transform:none;visibility:visible;box-shadow:var(--shadow-lg)}
+  body.drawer .scrim{display:block;position:fixed;inset:0;z-index:29;background:rgb(0 0 0/.35)}
+  .main{margin-left:0}.readbar{left:0}.menubtn{display:grid}
+  .topbar{padding:0 12px}
+  .page{padding:20px 18px 110px}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--muted);padding:4px 0}
+  .tabbar a.on{color:var(--accent)}
+  .toasts{bottom:84px;right:12px;left:12px}
+  .hero{grid-template-columns:1fr}
+}
+@media (max-width:700px){.ed-area textarea,.ed-area pre,.ed-body,input,select,textarea{font-size:16px}}
+@media (max-width:600px){.pystat span{display:none}h2{font-size:20px}.prose{font-size:calc(var(--read) - 1px)}dl.terms{grid-template-columns:1fr}dl.terms dt{border-bottom:0;padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>window.LEVELS=[];window.R=String.raw;window.CURRICULA=[];
+window.ADD=(n,after,...ls)=>{const L=LEVELS.find(l=>l.n===n);const i=after===null?-1:L.lessons.findIndex(x=>x.t===after);if(after!==null&&i<0)throw new Error("ADD anchor missing: "+after);L.lessons.splice(i+1,0,...ls);};
+window.MORE=(n,o)=>{const L=LEVELS.find(l=>l.n===n);L.predict=(L.predict||[]).concat(o.predict||[]);L.bugs=(L.bugs||[]).concat(o.bugs||[]);};
+window.DETAIL=(t,o)=>{for(const L of LEVELS){const l=L.lessons.find(x=>x.t===t);if(l){Object.assign(l,o);return;}}throw new Error("DETAIL: no lesson "+t);};</script>
+<script src="levels/l0.js"></script>
+<script src="levels/l1.js"></script>
+<script src="levels/l2.js"></script>
+<script src="levels/l3.js"></script>
+<script src="levels/l4.js"></script>
+<script src="levels/l5.js"></script>
+<script src="levels/l6.js"></script>
+<script src="levels/l7.js"></script>
+<script src="levels/x0.js"></script>
+<script src="levels/x1.js"></script>
+<script src="levels/x2.js"></script>
+<script src="levels/x3.js"></script>
+<script src="levels/x4.js"></script>
+<script src="levels/x5.js"></script>
+<script src="levels/x6.js"></script>
+<script src="levels/x7.js"></script>
+<script src="levels/d0.js"></script>
+<script src="levels/d1.js"></script>
+<script src="levels/d2.js"></script>
+<script src="levels/d3.js"></script>
+<script src="levels/d4.js"></script>
+<script src="levels/d5.js"></script>
+<script src="levels/d6.js"></script>
+<script src="levels/d7.js"></script>
+<script src="levels/curriculum.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+<aside class="side" id="side" aria-label="Course navigation">
+  <a class="brand" href="#home"><span class="brand-mark"><svg class="i" viewBox="0 0 24 24" style="stroke:#fff;width:16px;height:16px"><path d="M4 17l5-6 4 4 7-9"/></svg></span><span class="bt">Python Path</span></a>
+  <button class="searchbtn" data-act="palette"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="bt">Search lessons</span><kbd id="kbdhint">⌘K</kbd></button>
+  <nav class="nav" id="nav"></nav>
+  <div class="outline" id="outline"></div>
+  <div class="side-foot" id="sidefoot"></div>
+</aside>
+<div class="scrim" data-act="closedrawer"></div>
+<div class="readbar"><i id="readbar"></i></div>
+<div class="main">
+  <header class="topbar" id="topbar">
+    <button class="iconbtn menubtn" data-act="drawer" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="crumbs" id="crumbs"></div>
+    <div class="pystat" id="pystat"><i></i><span id="pytxt">Loading Python…</span></div>
+    <button class="iconbtn" data-act="palette" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </header>
+  <main id="app"></main>
+</div>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="overlay" id="palwrap" data-act="closepal"><div class="palette" role="dialog" aria-label="Search"><input id="palin" placeholder="Search lessons, topics and pages…" autocomplete="off" spellcheck="false"><div class="pal-list" id="pallist"></div></div></div>
+<div class="overlay" id="modalwrap" data-act="closemodal"><div class="modal" role="dialog" id="modal"></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+{
+/* ================= data ================= */
+const LV = window.LEVELS.sort((a, b) => a.n - b.n);
+const FLAT = [];
+for (const lv of LV) lv.lessons.forEach((l, i) => FLAT.push({L: lv.n, i, l, key: lv.n + ":" + l.t}));
+const TOTAL = FLAT.length;
+const QINDEX = {};
+for (const f of FLAT) (f.l.qs || []).forEach((q, j) => { QINDEX[f.key + "#" + j] = {q, f, id: f.key + "#" + j}; });
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ICON = {
+  refresh:'<path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v5h-5"/>', install:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>', device:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>', trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M10 15h4M9 20h6M12 13v7"/>',
+  code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+  laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-2.7-1.1l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.6 1.6 0 004.6 15H4.5a2 2 0 110-4h.1a1.6 1.6 0 001.1-2.7l-.1-.1a2 2 0 112.8-2.8l.1.1A1.6 1.6 0 0011 4.6V4.5a2 2 0 114 0v.1a1.6 1.6 0 002.7 1.1l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7h.1a2 2 0 110 4z"/>',
+  check:'<path d="M5 12l5 5 9-10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 1.5 1 2.5 2.5 3 4 .5-2 0-5 0-7z"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', play:'<path d="M7 5l12 7-12 7z"/>', copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 011-1h10"/>',
+  reset:'<path d="M4 4v6h6"/><path d="M5.5 15a7 7 0 102-8L4 10"/>', arrowr:'<path d="M5 12h14M13 6l6 6-6 6"/>', arrowl:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>', warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'
+};
+const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ""}</svg>`;
+
+/* ================= progress state ================= */
+const V1 = [["Your first line of code","Text: strings","Numbers and math","Variables","f-strings: mixing text and values","Types and converting them","True, False and comparisons","Decisions: if, elif, else","Repeating: for loops","Repeating: while loops","Comments, structure and reading errors","Level project: training volume report"],["Lists: storing many things","Working with lists","Tuples and unpacking","Dictionaries: looking things up","Sets and the counting pattern","String methods","Functions: writing your own","Scope and better functions","Errors and exceptions","Files: reading and writing","Modules and the standard library","Level project: workout log analyzer"],["How to solve any problem","Comprehensions","Searching: linear and binary","Sorting: algorithms and keys","Big-O: how fast is your code?","Recursion","Debugging like a professional","Stacks, queues and hash maps","Problem patterns: two pointers and sliding windows","Level project: text analyzer"],["Classes and objects","Designing classes: properties and class methods","Inheritance and composition","Special (dunder) methods","Iterators and generators","Decorators","Context managers","Testing your code","Virtual environments, pip and project structure","Level project: store inventory system"],["Git and GitHub","JSON: the language of data exchange","CSV: spreadsheets in code","Regular expressions","Dates and times","Web APIs and HTTP","Databases and SQL","Automating files and folders","Command-line tools","Level project: sales report tool"],["Type hints","Dataclasses and enums","Functional programming tools","Power tools: collections and itertools","Async and await","Concurrency: threads and processes","Packaging and distributing code","Performance and profiling","Clean code and refactoring","Level project: typed order pipeline"],["NumPy: fast numbers","pandas: data analysis","Data visualization","Machine learning foundations","How web backends work","FastAPI","Django and the full-stack picture","Authentication and security","Web scraping and parsing HTML","Level project: Recomp Tracker analytics"],["How Python runs your code","Names, objects and mutability","Memory and garbage collection","Descriptors and attribute lookup","Metaprogramming: code that writes code","Structural pattern matching","Design patterns, the Pythonic way","Software architecture","Extending Python with C and Rust","Open source and lifelong expertise","Final project: build your own programming language"]];
+(function migrate() {
+  if (store.get("pp-done3", null) !== null) return;
+  const old = store.get("pp-done2", []), oldDrafts = store.get("pp-drafts2", {}), nd = [], ndr = {};
+  const conv = k => { const [L, i] = k.split("-").map(Number); const t = (V1[L] || [])[i]; return t ? L + ":" + t : null; };
+  for (const k of old) { const c = conv(k); if (c) nd.push(c); }
+  for (const [k, v] of Object.entries(oldDrafts)) { const c = conv(k); if (c) ndr[c] = v; }
+  store.set("pp-done3", nd); store.set("pp-drafts3", ndr);
+})();
+const S = {
+  done: new Set(store.get("pp-done3", [])), drafts: store.get("pp-drafts3", {}), notes: store.get("pp-notes", {}),
+  q: store.get("pp-q", {}), xp: store.get("pp-xp", 0), days: store.get("pp-days", []), best: store.get("pp-best-scores", {}),
+  settings: Object.assign({read: "m"}, store.get("pp-settings", {})), streakBest: store.get("pp-best", 0), seenLevels: store.get("pp-levels-done", [])
+};
+const save = {
+  done: () => store.set("pp-done3", [...S.done]), drafts: () => store.set("pp-drafts3", S.drafts), notes: () => store.set("pp-notes", S.notes),
+  q: () => store.set("pp-q", S.q), xp: () => store.set("pp-xp", S.xp), days: () => store.set("pp-days", S.days), best: () => store.set("pp-best-scores", S.best),
+  settings: () => store.set("pp-settings", S.settings), levels: () => store.set("pp-levels-done", S.seenLevels)
+};
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function activity() { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save.days(); renderSideFoot(); } }
+function streak() {
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function addXP(n, msg) { S.xp += n; save.xp(); activity(); toast(msg, n); renderSideFoot(); }
+function levelOf(key) { return +key.split(":")[0]; }
+function levelProgress(n) { const lv = LV.find(l => l.n === n); const d = lv.lessons.filter(l => S.done.has(n + ":" + l.t)).length; return {d, t: lv.lessons.length}; }
+function nextUp() { return FLAT.find(f => !S.done.has(f.key)) || FLAT[0]; }
+function markDone(f) {
+  if (S.done.has(f.key)) return;
+  S.done.add(f.key); save.done();
+  addXP(20, "Lesson complete");
+  const p = levelProgress(f.L);
+  if (p.d === p.t && !S.seenLevels.includes(f.L)) { S.seenLevels.push(f.L); save.levels(); setTimeout(() => { toast(`Level ${f.L} complete. Take the level quiz to lock it in.`); confetti(); }, 500); }
+  renderOutline(); renderNav();
+}
+const reviewIds = () => Object.keys(S.q).filter(id => S.q[id].miss && QINDEX[id]);
+
+/* ================= toasts, confetti, modal ================= */
+function toast(msg, xp) {
+  const t = document.createElement("div"); t.className = "toast";
+  t.innerHTML = (xp ? `<span class="xp">+${xp} XP</span>` : ic("check")) + `<span>${esc(msg)}</span>`;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"); c.className = "confetti"; document.body.appendChild(c);
+  const W = c.width = innerWidth, H = c.height = innerHeight, ctx = c.getContext("2d");
+  const cols = ["#2d63ad", "#e8b931", "#52c98c", "#ff8a78", "#78a9f5"];
+  const parts = Array.from({length: 120}, () => ({x: W / 2, y: H * 0.35, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 3, s: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], r: Math.random() * 6}));
+  let frame = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += 0.1; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
+    if (++frame < 110) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+function modal(html) { $("#modal").innerHTML = html; $("#modalwrap").classList.add("open"); }
+function closeModal() { $("#modalwrap").classList.remove("open"); }
+
+/* ================= Python runtime ================= */
+const FRIENDLY = {
+NameError:"Python doesn't recognise a name. Check the spelling (capitals count) and that you created it before this line.",
+SyntaxError:"Python couldn't read this line. Usually a missing quote, bracket or colon. The real mistake is sometimes on the line just before.",
+IndentationError:"The spaces at the start of a line are off. Lines inside an if, for, while, def or class need 4 more spaces than the line above.",
+TabError:"Tabs and spaces are mixed. Use spaces only.",
+TypeError:"A value of the wrong type was used, like text + a number, or a function called with the wrong number of arguments.",
+ZeroDivisionError:"You divided by zero, which math doesn't allow.",
+ValueError:"The type is right but the value isn't usable, like int(\"hello\").",
+IndexError:"You asked for a position that doesn't exist. Lists start at 0, so the last item of a 3-item list is [2].",
+KeyError:"That key isn't in the dictionary. Check spelling, or use .get() for a safe lookup.",
+AttributeError:"That object doesn't have that attribute or method. Check the spelling, and what type the object really is.",
+ModuleNotFoundError:"That module isn't available on this page. Some lessons have a Mac mission for libraries that only run there.",
+ImportError:"Python found the module but not the name you asked for.",
+RecursionError:"A function called itself too many times. Check your base case.",
+EOFError:"Your program asked for more input than it was given. Open \"Program input\" under the editor and type one line for each input() call.",
+TooLong:"Your code ran over a million steps, so it was stopped. Usually a loop that never ends, or an approach that's too slow (sometimes that's the point of the lesson).",
+AssertionError:"An assert line failed: something you claimed was True turned out False.",
+RuntimeError:"Something went wrong while running."
+};
+const HELPER = R`
+import sys, io, traceback, json, builtins
+_stdin = []
+def _pp_input(prompt=""):
+    print(prompt, end="")
+    if not _stdin:
+        raise EOFError("input() was called, but there are no lines left in the Program input box.")
+    value = _stdin.pop(0)
+    print(value)
+    return value
+builtins.input = _pp_input
+def _run_with(src, inputs):
+    buf = io.StringIO()
+    old = sys.stdout
+    sys.stdout = buf
+    _stdin[:] = [str(x) for x in inputs]
+    try:
+        exec(compile(src, "<your code>", "exec"), {"__name__": "__main__"})
+    finally:
+        sys.stdout = old
+    return buf.getvalue()
+class _TooLong(Exception): pass
+def __pp_run(src, check, stdin_text=""):
+    buf = io.StringIO()
+    g = {"__name__": "__main__"}
+    n = [0]
+    def tr(frame, event, arg):
+        if frame.f_code.co_filename == "<your code>":
+            if event == "line":
+                n[0] += 1
+                if n[0] > 1000000:
+                    raise _TooLong()
+            return tr
+        return None
+    _stdin[:] = stdin_text.splitlines() if stdin_text else []
+    old, olde = sys.stdout, sys.stderr
+    sys.stdout = buf
+    sys.stderr = buf
+    err = None
+    sys.settrace(tr)
+    try:
+        exec(compile(src, "<your code>", "exec"), g)
+    except _TooLong:
+        err = {"type": "TooLong", "msg": "Stopped after 1,000,000 steps.", "line": None}
+    except SyntaxError as e:
+        err = {"type": type(e).__name__, "msg": str(e.msg), "line": e.lineno}
+    except SystemExit:
+        err = None
+    except BaseException as e:
+        line = None
+        for fr in traceback.extract_tb(e.__traceback__):
+            if fr.filename == "<your code>":
+                line = fr.lineno
+        err = {"type": type(e).__name__, "msg": str(e), "line": line}
+    finally:
+        sys.settrace(None)
+        sys.stdout, sys.stderr = old, olde
+    out = buf.getvalue()
+    res = {"out": out, "err": err, "ok": None, "fb": ""}
+    if check and err is None:
+        cb = io.StringIO()
+        sys.stdout = cb
+        try:
+            exec(check, {"out": out, "src": src, "g": g, "lines": [l.rstrip() for l in out.strip().splitlines()], "run_with": lambda inputs: _run_with(src, inputs)})
+            res["ok"] = True
+        except AssertionError as e:
+            res["ok"] = False
+            res["fb"] = str(e) or "The check failed."
+        except Exception as e:
+            res["ok"] = False
+            res["fb"] = "Your code ran, but the check hit an error: " + type(e).__name__ + ": " + str(e)
+        finally:
+            sys.stdout = old
+    return json.dumps(res)
+`;
+let py = null;
+const loaded = new Set();
+const ready = (async () => {
+  try {
+    if (typeof loadPyodide !== "function") throw new Error("blocked");
+    py = await loadPyodide();
+    py.runPython(HELPER);
+    $("#pystat").className = "pystat ok"; $("#pytxt").textContent = "Python ready";
+    return true;
+  } catch (e) {
+    $("#pystat").className = "pystat err"; $("#pytxt").textContent = "Python couldn't load";
+    return false;
+  }
+})();
+async function runPy(src, check, stdin) {
+  const ok = await ready;
+  if (!ok) return {out: "", err: {type: "RuntimeError", msg: "Python didn't load on this page. Check your connection and reload.", line: null}, ok: null, fb: ""};
+  const all = src + "\n" + (check || "");
+  try { await py.loadPackagesFromImports(all); } catch (e) {}
+  for (const [re, pkg] of [[/\bhashlib\b/, "hashlib"], [/\bsqlite3\b/, "sqlite3"]]) {
+    if (re.test(all) && !loaded.has(pkg)) { loaded.add(pkg); try { await py.loadPackage(pkg); } catch (e) {} }
+  }
+  const f = py.globals.get("__pp_run");
+  try { return JSON.parse(f(src, check || "", stdin || "")); } finally { f.destroy(); }
+}
+function errHTML(e) {
+  const where = e.line ? "Line " + e.line + " · " : "";
+  return `<div class="callout bad"><strong>${esc(where + e.type)}</strong>${esc(FRIENDLY[e.type] || FRIENDLY.RuntimeError || "")}<div class="mono">${esc(e.msg)}</div></div>`;
+}
+
+/* ================= highlighter ================= */
+const KW = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case".split(" "));
+const BI = new Set("print len range int float str bool list dict set tuple type isinstance issubclass input open sum min max abs round sorted reversed enumerate zip map filter any all super object property staticmethod classmethod hasattr getattr setattr id hash iter next repr ord chr bin hex oct format vars dir help callable frozenset bytes bytearray Exception ValueError TypeError KeyError IndexError ZeroDivisionError NameError RuntimeError StopIteration self cls".split(" "));
+const TOK = /(#[^\n]*)|((?:[rRbBuUfFtT]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(@[A-Za-z_][\w.]*)|(\b(?:0[xXoObB][\da-fA-F_]+|\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?j?)\b)|([A-Za-z_]\w*)/g;
+function hl(code) {
+  let out = "", last = 0, prev = "";
+  code.replace(TOK, (m, com, str, dec, num, name, idx) => {
+    out += esc(code.slice(last, idx)); last = idx + m.length;
+    let cls = "";
+    if (com) cls = "tc"; else if (str) cls = "ts"; else if (dec) cls = "td"; else if (num) cls = "tn";
+    else if (name) cls = KW.has(name) ? "tk" : (prev === "def" || prev === "class") ? "tf" : BI.has(name) ? "tb" : "";
+    out += cls ? `<span class="${cls}">${esc(m)}</span>` : esc(m);
+    if (name) prev = name; else if (!/^\s*$/.test(m)) prev = "";
+    return m;
+  });
+  return out + esc(code.slice(last));
+}
+function enhanceCode(root) {
+  for (const pre of root.querySelectorAll(".prose pre:not(.done)")) {
+    pre.classList.add("done");
+    const text = pre.textContent;
+    const wrap = document.createElement("div"); wrap.className = "codeblock";
+    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+    pre.innerHTML = `<code>${hl(text)}</code>`;
+    const b = document.createElement("button"); b.className = "copybtn"; b.textContent = "Copy"; b.dataset.copy = "1"; wrap.appendChild(b);
+  }
+}
+
+/* ================= editor ================= */
+const stdinFor = {};
+const EDS = {};
+function editorHTML(id, code, o = {}) {
+  EDS[id] = {orig: code, check: o.check || "", on: o.on || "", f: o.f || null};
+  const n = Math.max(code.split("\n").length, o.min || 4);
+  return `<div class="ed" id="ed-${id}">
+    <div class="ed-top"><span class="fname">${esc(o.name || "main.py")}</span>
+      <button class="iconbtn" data-act="copycode" data-id="${id}" title="Copy code" aria-label="Copy code">${ic("copy")}</button>
+      <button class="iconbtn" data-act="resetcode" data-id="${id}" title="Reset to the original" aria-label="Reset code">${ic("reset")}</button></div>
+    <div class="ed-body"><div class="ed-gut" id="gut-${id}" aria-hidden="true"></div>
+      <div class="ed-area"><pre id="hl-${id}" aria-hidden="true"></pre><textarea id="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${esc(o.aria || "Python code editor")}" rows="${n}">${esc(code)}</textarea></div></div>
+    <details class="stdin" ${/input\(/.test(code) || stdinFor[id] ? "open" : ""}><summary>Program input · one line per input() call</summary><textarea id="${id}-in" spellcheck="false" aria-label="Program input">${esc(stdinFor[id] || "")}</textarea></details>
+    <div class="keys" data-for="${id}" aria-label="Python keys">${PYKEYS.map(k => `<button type="button" tabindex="-1" data-k="${esc(k)}" aria-label="${KEYNAMES[k] || "insert " + esc(k)}">${esc(k)}</button>`).join("")}</div>
+    <div class="ed-foot"><button class="btn sm" data-act="run" data-id="${id}">${ic("play")}${esc(o.label || "Run")}</button><span class="hint">⌘ Enter to run · Tab indents</span></div>
+  </div><div class="out" id="${id}-out" aria-live="polite"></div><div class="msg" id="${id}-msg"></div>`;
+}
+function syncEditor(ta) {
+  const id = ta.id, pre = document.getElementById("hl-" + id), gut = document.getElementById("gut-" + id);
+  if (!pre) return;
+  const v = ta.value;
+  pre.innerHTML = hl(v) + "\n";
+  const lines = v.split("\n").length;
+  gut.textContent = Array.from({length: lines}, (_, i) => i + 1).join("\n");
+  ta.style.height = "auto"; ta.style.height = Math.max(ta.scrollHeight, 96) + "px";
+  pre.style.transform = `translateX(${-ta.scrollLeft}px)`;
+}
+function initEditors(root) { for (const ta of root.querySelectorAll(".ed-area textarea")) { syncEditor(ta); ta.addEventListener("scroll", () => syncEditor(ta)); } }
+async function runEditor(id) {
+  const ta = document.getElementById(id); if (!ta) return;
+  const out = document.getElementById(id + "-out"), msg = document.getElementById(id + "-msg");
+  const btn = document.querySelector(`[data-act="run"][data-id="${id}"]`), cfg = EDS[id] || {};
+  btn.disabled = true; out.textContent = ""; msg.innerHTML = "";
+  if (!py) out.textContent = "Starting Python (the first run takes a few seconds)…";
+  if (/\b(numpy|pandas|PIL)\b/.test(ta.value)) out.textContent = "Loading libraries (the first time can take 10–20 seconds)…";
+  const inBox = document.getElementById(id + "-in");
+  const r = await runPy(ta.value, cfg.check || "", inBox ? inBox.value : "");
+  btn.disabled = false; activity();
+  out.textContent = r.out;
+  if (r.err) { msg.innerHTML = errHTML(r.err); return; }
+  if (cfg.on === "lesson") {
+    if (r.ok) { msg.innerHTML = `<div class="callout good"><strong>Passed</strong>Nice work. This station is complete${cfg.f.l.mac ? "; the Mac mission below takes it further" : ""}.</div>`; markDone(cfg.f); }
+    else msg.innerHTML = `<div class="callout bad"><strong>Not yet</strong>${esc(r.fb)}</div>`;
+  }
+  if (cfg.on === "bug") bugResult(r, msg);
+}
+
+/* ================= questions ================= */
+const straighten = s => String(s).replace(/[\u201C\u201D\u201E\u2033]/g, '"').replace(/[\u2018\u2019\u201A\u2032]/g, "'").replace(/\u2014/g, "--").replace(/\u2013/g, "-").replace(/\u2026/g, "...");
+const norm = s => straighten(s).trim().replace(/\s+/g, " ");
+function isRight(q, val) {
+  if (q.o) return Number(val) === q.a;
+  const answers = Array.isArray(q.a) ? q.a : [q.a];
+  const v = norm(val);
+  return answers.some(a => norm(a) === v || (!q.p && norm(a).toLowerCase().replace(/[.!]$/, "") === v.toLowerCase().replace(/[.!]$/, "")));
+}
+function qBody(q, uid, num, opts = {}) {
+  const order = q.o ? (opts.shuffle ? shuffle(q.o.map((_, i) => i)) : q.o.map((_, i) => i)) : null;
+  const mono = q.o && (q.p || q.o.every(o => o.length < 26 && /[()\[\]{}'"=0-9]|^\w+$/.test(o)));
+  return `<div class="qcard" id="q-${uid}" data-uid="${uid}">
+    <div class="qnum">${num ? `<span>${esc(num)}</span>` : ""}<span class="chip">${q.o ? "Multiple choice" : "Type the answer"}</span></div>
+    <p class="qtext">${esc(q.q)}</p>
+    ${q.c ? `<div class="codeblock"><pre><code>${hl(q.c)}</code></pre></div>` : ""}
+    ${q.o ? `<div class="opts">${order.map((oi, k) => `<button class="opt${mono ? " mono" : ""}" data-act="mc" data-uid="${uid}" data-oi="${oi}"><span class="k">${"ABCDEF"[k]}</span><span class="v">${esc(q.o[oi])}</span></button>`).join("")}</div>`
+      : `<div class="tin"><input id="in-${uid}" placeholder="Type your answer" autocomplete="off" spellcheck="false" autocapitalize="off" data-enter="${uid}"><button class="btn sec" data-act="tin" data-uid="${uid}">Check</button></div>`}
+    <div class="fb" id="fb-${uid}"></div></div>`;
+}
+const QLIVE = {};
+function feedbackHTML(q, right) {
+  const ans = q.o ? q.o[q.a] : (Array.isArray(q.a) ? q.a[0] : q.a);
+  return `<div class="callout ${right ? "good" : "bad"}"><strong>${right ? "Correct" : "Not quite"}</strong>${right ? "" : `Answer: <code class="mono">${esc(ans)}</code><br>`}${esc(q.w || "")}</div>`;
+}
+function answerLive(uid, val) {
+  const L = QLIVE[uid]; if (!L || L.answered) return;
+  const q = L.q, right = isRight(q, val);
+  L.answered = true;
+  const card = document.getElementById("q-" + uid);
+  if (q.o) {
+    card.querySelectorAll(".opt").forEach(b => { b.disabled = true; const oi = +b.dataset.oi; if (oi === q.a) b.classList.add("right"); else if (oi === +val && !right) b.classList.add("wrong"); });
+  } else {
+    const inp = document.getElementById("in-" + uid); inp.classList.add(right ? "right" : "wrong"); inp.readOnly = true;
+    card.querySelector('[data-act="tin"]').disabled = true;
+  }
+  document.getElementById("fb-" + uid).innerHTML = feedbackHTML(q, right);
+  L.done(right);
+}
+
+/* ================= views: shared ================= */
+function lessonHref(f) { return `#l${f.L}-${f.i + 1}`; }
+function crumbs(html) { $("#crumbs").innerHTML = html; }
+const NAV = [["home", "Home", "home", "Home"], ["course", "Course", "book", "Course"], ["practice", "Practice", "target", "Practice"], ["quizzes", "Quizzes & exams", "trophy", "Quizzes"], ["playground", "Playground", "code", "Code"], ["syllabus", "Syllabus", "list", "Syllabus"], ["mac", "On your Mac", "laptop", "Mac"], ["settings", "Settings", "gear", "Settings"]];
+let curView = "home", curLesson = null;
+function renderNav() {
+  const rv = reviewIds().length;
+  $("#nav").innerHTML = NAV.map(([h, t, i, sh]) => `<a href="#${h}" class="${curView === h || (h === "course" && curView === "lesson") ? "on" : ""}" title="${t}">${ic(i)}<span class="nl">${t}</span><span class="ns">${sh}</span>${h === "practice" && rv ? `<span class="badge">${rv}</span>` : ""}</a>`).join("");
+  $("#tabbar").innerHTML = [["home", "Home", "home"], ["course", "Course", "book"], ["practice", "Practice", "target"], ["quizzes", "Quizzes", "trophy"], ["playground", "Code", "code"]].map(([h, t, i]) => `<a href="#${h}" class="${curView === h || (h === "course" && curView === "lesson") ? "on" : ""}">${ic(i)}${t}</a>`).join("");
+}
+let outlineLevel = null;
+function renderOutline() {
+  const n = outlineLevel ?? (curLesson ? curLesson.L : nextUp().L);
+  const lv = LV.find(l => l.n === n), p = levelProgress(n);
+  $("#outline").innerHTML = `<div class="outline-h"><select id="olsel" aria-label="Choose level">${LV.map(l => `<option value="${l.n}" ${l.n === n ? "selected" : ""}>Level ${l.n} · ${esc(l.title)}</option>`).join("")}</select></div>
+    <div style="padding:0 8px 10px"><div class="bar"><i style="width:${p.d / p.t * 100}%"></i></div><div class="note" style="margin-top:6px">${p.d} of ${p.t} complete</div></div>
+    ${lv.lessons.map((l, i) => { const k = n + ":" + l.t, on = curLesson && curLesson.key === k; return `<a class="ol-item ${S.done.has(k) ? "done" : ""} ${on ? "on" : ""}" href="#l${n}-${i + 1}"><span class="ol-dot">${S.done.has(k) ? ic("check") : ""}</span><span>${esc(l.t)}</span></a>`; }).join("")}`;
+  const cur = $("#outline .ol-item.on"); if (cur) cur.scrollIntoView({block: "nearest"});
+}
+function renderSideFoot() {
+  $("#sidefoot").innerHTML = `<div><b>${streak()}</b>day streak</div><div><b>${S.xp.toLocaleString()}</b>XP</div><div><b>${S.done.size}/${TOTAL}</b>lessons</div>`;
+}
+
+/* ================= view: home ================= */
+function viewHome() {
+  const nx = nextUp(), started = S.done.size > 0;
+  const qa = Object.values(S.q), right = qa.filter(x => x.right).length;
+  const accuracy = qa.length ? Math.round(right / qa.length * 100) : 0;
+  const hour = new Date().getHours(), greet = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  crumbs(`<b>Home</b>`);
+  return `<div class="page"><div class="col" style="max-width:1000px">
+    <div class="eyebrow">${new Date().toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"})}</div>
+    <h1>${greet}.</h1>
+    <p class="lede">${started ? "Pick up where you left off. Short, regular sessions beat long, rare ones." : "A complete Python course, from your first line of code to expert level. Start with lesson 1; it takes five minutes."}</p>
+    <div class="hero"><div>
+      <div class="eyebrow"><span class="chip blue">Level ${nx.L} · ${esc(LV.find(l => l.n === nx.L).title)}</span><span>${nx.l.m} min</span></div>
+      <h2>${esc(nx.l.t)}</h2>
+      <p class="note" style="margin:0 0 14px">${started ? "Up next on your path." : "Your first lesson."}</p>
+      <a class="btn" href="${lessonHref(nx)}">${started ? "Continue" : "Start learning"} ${ic("arrowr")}</a>
+    </div><div class="ring" style="--p:${Math.round(S.done.size / TOTAL * 100)};width:96px;height:96px"><span style="width:76px;height:76px;font-size:18px">${Math.round(S.done.size / TOTAL * 100)}%</span></div></div>
+    <div class="grid stats4" style="margin-top:16px">
+      <div class="card stat"><div class="ic">${ic("flame")}</div><div class="v">${streak()}</div><div class="l">day streak</div></div>
+      <div class="card stat"><div class="ic">${ic("star")}</div><div class="v">${S.xp.toLocaleString()}</div><div class="l">XP earned</div></div>
+      <div class="card stat"><div class="ic">${ic("check")}</div><div class="v">${S.done.size}<span class="note" style="font-size:15px"> / ${TOTAL}</span></div><div class="l">lessons complete</div></div>
+      <div class="card stat"><div class="ic">${ic("target")}</div><div class="v">${qa.length ? accuracy + "%" : "–"}</div><div class="l">question accuracy</div></div>
+    </div>
+    ${reviewIds().length ? `<div class="callout blue" style="margin-top:16px"><div class="spread"><span><strong>${reviewIds().length} question${reviewIds().length > 1 ? "s" : ""} to review</strong>Revisiting what you missed is the fastest way to remember it.</span><a class="btn sm" href="#practice">Review now</a></div></div>` : ""}
+    <h2>Your levels</h2>
+    <div class="list">${LV.map(lv => { const p = levelProgress(lv.n), pct = Math.round(p.d / p.t * 100), b = S.best["quiz-" + lv.n]; return `<a class="lvl" href="#course-${lv.n}"><div class="ring" style="--p:${pct}"><span>${pct}%</span></div><div style="flex:1"><div class="t">Level ${lv.n} · ${esc(lv.title)}</div><div class="d">${p.d} of ${p.t} lessons${b != null ? ` · quiz best ${b}%` : ""}</div></div>${ic("arrowr")}</a>`; }).join("")}</div>
+  </div></div>`;
+}
+
+/* ================= view: course ================= */
+function viewCourse(open) {
+  crumbs(`<b>Course</b>`);
+  const nx = nextUp();
+  return `<div class="page"><div class="col">
+    <h1>Course</h1><p class="lede">${LV.length} levels and ${TOTAL} lessons. Each lesson teaches one idea, shows it running, and has you practise it. Finish a level, then take its quiz.</p>
+    ${LV.map(lv => { const p = levelProgress(lv.n), isOpen = open != null ? open === lv.n : lv.n === nx.L; return `<details class="lv" id="lv-${lv.n}" ${isOpen ? "open" : ""}><summary><div class="ring" style="--p:${Math.round(p.d / p.t * 100)}"><span>${p.d}/${p.t}</span></div><div style="flex:1"><div style="font-weight:650;font-size:16px">Level ${lv.n} · ${esc(lv.title)}</div><div class="note">${esc(lv.blurb)}</div></div></summary>
+      <div class="list">${lv.lessons.map((l, i) => { const k = lv.n + ":" + l.t, d = S.done.has(k); return `<a class="lrow ${d ? "done" : ""}" href="#l${lv.n}-${i + 1}"><span class="num">${d ? ic("check").replace('class="i"', 'class="i" style="width:13px;height:13px;stroke-width:3"') : i + 1}</span><span>${esc(l.t)}${l.project ? ' <span class="chip gold">Project</span>' : ""}</span><span class="meta">${l.m} min</span></a>`; }).join("")}
+      <a class="lrow" href="#quiz-${lv.n}"><span class="num">${ic("trophy").replace('class="i"', 'class="i" style="width:13px;height:13px"')}</span><span><b>Level ${lv.n} quiz</b></span><span class="meta">${S.best["quiz-" + lv.n] != null ? "best " + S.best["quiz-" + lv.n] + "%" : "12 questions"}</span></a></div></details>`; }).join("")}
+  </div></div>`;
+}
+
+/* ================= view: lesson ================= */
+function viewLesson(L, i) {
+  const lv = LV.find(l => l.n === L) || LV[0];
+  i = Math.min(Math.max(i, 0), lv.lessons.length - 1);
+  const f = FLAT.find(x => x.L === lv.n && x.i === i); curLesson = f;
+  const l = f.l, k = f.key, idx = FLAT.indexOf(f), prev = FLAT[idx - 1], next = FLAT[idx + 1];
+  stdinFor.ex = l.exIn || ""; stdinFor.task = l.taskIn || "";
+  const draft = S.drafts[k] != null ? S.drafts[k] : (l.st || "");
+  const secs = [];
+  const sec = (id, title, icon, body) => { secs.push([id, title]); return `<section class="sect" id="s-${id}"><div class="sect-h"><span class="n">${ic(icon)}</span><h2>${esc(title)}</h2></div>${body}</section>`; };
+  let html = "";
+  html += `<section class="sect" id="s-learn"><div class="prose">${l.b}</div></section>`; secs.push(["learn", "Lesson"]);
+  if (l.deeper) html += sec("deeper", "Go deeper", "layers", `<div class="prose">${l.deeper}</div>`);
+  if (l.terms) html += sec("terms", "Key terms", "book", `<dl class="terms">${l.terms.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>`);
+  if (l.ex) html += sec("example", "Example", "code", `<p class="note" style="margin:0">Run it, then change something and predict the result before running again.</p>${editorHTML("ex", l.ex, {name: "example.py"})}`);
+  if (l.task) {
+    html += sec("task", l.project ? "Build it" : "Your turn", "pen", `<div class="tasks prose" style="font-size:calc(var(--read) - 1px)">${l.task}</div>${editorHTML("task", draft, {label: "Run & check", check: (Array.isArray(l.ck) ? l.ck.join("\n") : l.ck) || "pass", on: "lesson", f, name: "your_turn.py", min: 6})}
+      <div class="row" style="margin-top:12px">${l.h ? `<button class="btn ghost sm" data-act="reveal" data-target="hint">${ic("bulb")}Hint</button>` : ""}${l.s ? `<button class="btn ghost sm" data-act="reveal" data-target="sol">${ic("code")}Show a solution</button>` : ""}</div>
+      ${l.h ? `<div class="callout" id="hint" hidden><strong>Hint</strong>${esc(l.h)}</div>` : ""}
+      ${l.s ? `<div id="sol" hidden><div class="codeblock"><pre><code>${hl(l.s)}</code></pre><button class="copybtn" data-copytext="sol">Copy</button></div><p class="note">Other answers can be just as right. If yours passed, it's correct.</p></div>` : ""}`);
+  } else {
+    html += sec("task", "Complete this lesson", "check", `<div class="callout"><div class="spread"><span>This lesson's practice happens on your Mac, so there's no in-page check.</span><button class="btn ${S.done.has(k) ? "sec" : ""} sm" data-act="markdone">${S.done.has(k) ? "Completed" : "Mark complete"}</button></div></div>`);
+  }
+  if (l.mistakes) html += sec("mistakes", "Common mistakes", "warn", `<ul class="checks warn">${l.mistakes.map(m => `<li>${ic("warn")}<span>${esc(m)}</span></li>`).join("")}</ul>`);
+  if (l.qs && l.qs.length) {
+    html += sec("check", "Check your understanding", "target", `<p class="note" style="margin:0 0 4px">${l.qs.length} questions. Missed ones go to your review list in Practice.</p>${l.qs.map((q, j) => { const uid = "lq" + j; QLIVE[uid] = {q, id: k + "#" + j, answered: false, done: right => recordQ(k + "#" + j, right, true)}; return qBody(q, uid, `Question ${j + 1}`); }).join("")}`);
+  }
+  if (l.recap) html += sec("recap", "Recap", "check", `<ul class="checks ok">${l.recap.map(m => `<li>${ic("check")}<span>${esc(m)}</span></li>`).join("")}</ul>`);
+  if (l.mac) html += sec("mac", "Mac mission", "laptop", `<div class="card flat prose" style="font-size:calc(var(--read) - 1px)">${l.mac}</div>`);
+  html += sec("notes", "Your notes", "pen", `<textarea class="notes" id="notes" placeholder="Write what you learned in your own words. Saved automatically in this browser.">${esc(S.notes[k] || "")}</textarea>`);
+  crumbs(`<a href="#course-${lv.n}">Level ${lv.n}</a> / <b>${esc(l.t)}</b>`);
+  return `<div class="page with-toc"><article class="col" style="margin:0">
+    <div class="eyebrow"><span class="chip blue">Level ${lv.n} · ${esc(lv.title)}</span><span>${l.project ? "Level project" : "Lesson " + (i + 1) + " of " + lv.lessons.length}</span><span>·</span><span>${ic("clock").replace('class="i"', 'class="i" style="width:14px;height:14px"')} ${l.m} min</span>${S.done.has(k) ? '<span class="chip good">Completed</span>' : ""}</div>
+    <h1>${esc(l.t)}</h1>
+    ${html}
+    <div class="spread" style="margin-top:48px;padding-top:20px;border-top:1px solid var(--line)">
+      ${prev ? `<a class="btn sec" href="${lessonHref(prev)}">${ic("arrowl")}<span>${esc(prev.l.t)}</span></a>` : `<span></span>`}
+      ${next ? `<a class="btn" href="${lessonHref(next)}"><span>${next.L !== lv.n ? "Start Level " + next.L : esc(next.l.t)}</span>${ic("arrowr")}</a>` : `<a class="btn" href="#quizzes">Final exam ${ic("arrowr")}</a>`}
+    </div>
+  </article><nav class="toc" aria-label="On this page"><b>On this page</b>${secs.map(([id, t]) => `<button data-act="toc" data-to="s-${id}">${esc(t)}</button>`).join("")}</nav></div>`;
+}
+function recordQ(id, right, live) {
+  const prev = S.q[id];
+  if (!prev) { S.q[id] = {right, miss: !right, n: 1}; if (right && live) addXP(5, "Correct answer"); }
+  else { prev.n++; if (right) { prev.miss = false; prev.right = true; } else prev.miss = true; }
+  save.q(); activity(); renderNav();
+}
+
+/* ================= view: practice ================= */
+const POOL_P = LV.flatMap(l => (l.predict || []).map(q => ({...q, L: l.n})));
+const POOL_B = LV.flatMap(l => (l.bugs || []).map(q => ({...q, L: l.n})));
+let practiceTab = "review", upTo = store.get("pp-upto", 0), pq = [], pIdx = 0, pStreak = 0, pScore = 0, pAnswered = false, bq = [], bIdx = 0, rv = [], rIdx = 0;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function resetPools() { pq = shuffle(POOL_P.filter(q => q.L <= upTo)); pIdx = 0; bq = POOL_B.filter(q => q.L <= upTo); bIdx = 0; }
+function viewPractice() {
+  crumbs(`<b>Practice</b>`);
+  if (!pq.length) resetPools();
+  const tabs = [["review", `Review (${reviewIds().length})`], ["predict", "Predict the output"], ["bug", "Bug squash"]];
+  return `<div class="page"><div class="col">
+    <h1>Practice</h1><p class="lede">Three ways to sharpen up: revisit questions you missed, read code in your head, and fix broken programs.</p>
+    <div class="spread" style="margin-bottom:18px"><div class="seg" role="tablist">${tabs.map(([k, t]) => `<button class="${practiceTab === k ? "on" : ""}" data-act="ptab" data-tab="${k}">${esc(t)}</button>`).join("")}</div>
+    ${practiceTab !== "review" ? `<label class="row note">Up to <select id="upto" style="border:1px solid var(--line2);border-radius:6px;padding:5px;background:var(--surface)">${LV.map(l => `<option value="${l.n}" ${l.n === upTo ? "selected" : ""}>Level ${l.n}</option>`).join("")}</select></label>` : ""}</div>
+    <div id="game">${practiceTab === "review" ? reviewHTML() : practiceTab === "predict" ? predictHTML() : bugHTML()}</div></div></div>`;
+}
+function reviewHTML() {
+  const ids = reviewIds();
+  if (!ids.length) return `<div class="card result"><div class="big" style="font-size:40px">${ic("check").replace('class="i"', 'class="i" style="width:40px;height:40px;color:var(--good)"')}</div><h2 style="margin-top:12px">Nothing to review</h2><p class="note">Questions you miss in lessons, quizzes and exams appear here until you get them right.</p></div>`;
+  if (rIdx >= ids.length) rIdx = 0;
+  const {q, f, id} = QINDEX[ids[rIdx]];
+  const uid = "rv0";
+  QLIVE[uid] = {q, id, answered: false, done: right => { recordQ(id, right, false); if (right) toast("Cleared from review"); $("#rvnext").hidden = false; }};
+  return `<div class="spread note" style="margin-bottom:6px"><span>${ids.length} to review</span><a href="${lessonHref(f)}">From: ${esc(f.l.t)}</a></div>${qBody(q, uid, "", {shuffle: true})}<div class="row"><button class="btn" id="rvnext" data-act="rvnext" hidden>Next ${ic("arrowr")}</button></div>`;
+}
+function predictHTML() {
+  if (!pq.length) return `<p class="note">No questions at this level yet.</p>`;
+  const q = pq[pIdx % pq.length]; pAnswered = false;
+  return `<div class="row note" style="gap:18px;margin-bottom:10px"><span>Score <b style="color:var(--ink)">${pScore}</b></span><span>Streak <b style="color:var(--ink)">${pStreak}</b></span><span>Best <b style="color:var(--ink)">${S.streakBest}</b></span><span class="chip">Level ${q.L}</span></div>
+  <div class="qcard"><p class="qtext">What does this print?</p><div class="codeblock"><pre><code>${hl(q.c)}</code></pre></div>
+  <div class="opts">${shuffle(q.o).map((o, k) => `<button class="opt mono" data-act="pans" data-ans="${esc(o)}"><span class="k">${"ABCD"[k]}</span><span class="v">${esc(o)}</span></button>`).join("")}</div><div class="fb" id="pfb"></div></div>`;
+}
+function bugHTML() {
+  if (!bq.length) return `<p class="note">No bugs at this level yet.</p>`;
+  const b = bq[bIdx % bq.length]; stdinFor.bug = "";
+  return `<div class="note" style="margin-bottom:6px">Bug ${bIdx % bq.length + 1} of ${bq.length} · Level ${b.L} · squashed ${store.get("pp-bugs2", []).length} of ${POOL_B.length}</div>
+  <div class="callout"><strong>Fix the code so it prints:</strong><div class="mono" style="opacity:1">${esc(b.o)}</div></div>
+  ${editorHTML("bug", b.c, {label: "Run fix", on: "bug", name: "buggy.py"})}
+  <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="reveal" data-target="bughint">${ic("bulb")}Hint</button><span style="flex:1"></span><button class="btn sec sm" data-act="bugskip">Skip</button><button class="btn sm" id="bugnext" data-act="bugskip" disabled>Next bug</button></div>
+  <div class="callout" id="bughint" hidden>${esc(b.tip)}</div>`;
+}
+function bugResult(r, msg) {
+  const b = bq[bIdx % bq.length];
+  if (r.out.trim() === b.o.trim()) {
+    msg.innerHTML = `<div class="callout good"><strong>Squashed</strong>Exactly the expected output.</div>`;
+    const id = POOL_B.indexOf(b), s = store.get("pp-bugs2", []); if (!s.includes(id)) { s.push(id); store.set("pp-bugs2", s); addXP(10, "Bug squashed"); }
+    $("#bugnext").disabled = false;
+  } else msg.innerHTML = `<div class="callout bad"><strong>It runs, but the output isn't right yet</strong><div class="mono">Expected:\n${esc(b.o)}</div></div>`;
+}
+
+/* ================= view: quizzes & exams ================= */
+const EXAMS = [
+  {id: "mid", title: "Midterm exam", levels: [0, 1, 2, 3], n: 30, mins: 45, about: "Levels 0–3: foundations, core Python, problem solving and intermediate Python."},
+  {id: "final", title: "Final exam", levels: [0, 1, 2, 3, 4, 5, 6, 7], n: 50, mins: 90, about: "The whole course, weighted evenly across all eight levels."}
+];
+const levelPool = n => FLAT.filter(f => f.L === n).flatMap(f => (f.l.qs || []).map((q, j) => ({q, id: f.key + "#" + j, L: n})));
+let RUN = null, timerHandle = null;
+function viewQuizzes() {
+  crumbs(`<b>Quizzes & exams</b>`);
+  return `<div class="page"><div class="col">
+    <h1>Quizzes & exams</h1><p class="lede">Level quizzes give feedback after every question. Exams work like real certification tests: timed, no feedback until you submit, and 70% to pass.</p>
+    <h2 style="margin-top:8px">Exams</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))">${EXAMS.map(e => { const b = S.best["exam-" + e.id]; return `<div class="card"><div class="spread"><span class="chip ${b >= 70 ? "good" : "gold"}">${b >= 70 ? "Passed" : e.n + " questions · " + e.mins + " min"}</span>${b != null ? `<span class="note">best ${b}%</span>` : ""}</div><h3 style="margin:12px 0 4px;font-size:18px">${esc(e.title)}</h3><p class="note" style="margin:0 0 14px">${esc(e.about)}</p><a class="btn" href="#exam-${e.id}">${ic("clock")}Start exam</a></div>`; }).join("")}</div>
+    <h2>Level quizzes</h2><div class="list">${LV.map(lv => { const b = S.best["quiz-" + lv.n], n = levelPool(lv.n).length; return `<a class="lrow" href="#quiz-${lv.n}"><div class="ring ${b >= 70 ? "" : "gold"}" style="--p:${b || 0};width:40px;height:40px"><span style="width:30px;height:30px;font-size:10px">${b != null ? b + "%" : "–"}</span></div><span><b>Level ${lv.n}</b> · ${esc(lv.title)}</span><span class="meta">${Math.min(12, n)} questions</span></a>`; }).join("")}</div>
+  </div></div>`;
+}
+function startRun(kind, ref) {
+  let pool = [], title, mins = 0, feedback = true, n;
+  if (kind === "quiz") { pool = shuffle(levelPool(ref)).slice(0, 12); title = `Level ${ref} quiz`; }
+  else {
+    const e = EXAMS.find(x => x.id === ref); title = e.title; mins = e.mins; feedback = false; n = e.n;
+    const per = Math.ceil(n / e.levels.length);
+    pool = shuffle(e.levels.flatMap(L => shuffle(levelPool(L)).slice(0, per))).slice(0, n);
+  }
+  RUN = {kind, ref, title, qs: pool, idx: 0, ans: pool.map(() => null), checked: pool.map(() => false), feedback, end: mins ? Date.now() + mins * 60000 : 0, done: false, orders: pool.map(p => p.q.o ? shuffle(p.q.o.map((_, i) => i)) : null)};
+  clearInterval(timerHandle);
+  if (RUN.end) timerHandle = setInterval(tickTimer, 1000);
+}
+function tickTimer() {
+  if (!RUN || RUN.done || !RUN.end) { clearInterval(timerHandle); return; }
+  const left = RUN.end - Date.now(), el = $("#timer");
+  if (left <= 0) { clearInterval(timerHandle); finishRun(true); return; }
+  if (el) { const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000); el.textContent = `${m}:${String(s).padStart(2, "0")}`; el.classList.toggle("low", left < 300000); }
+}
+function viewRun(kind, ref) {
+  if (!RUN || RUN.kind !== kind || String(RUN.ref) !== String(ref)) startRun(kind, kind === "quiz" ? +ref : ref);
+  crumbs(`<a href="#quizzes">Quizzes & exams</a> / <b>${esc(RUN.title)}</b>`);
+  if (!RUN.qs.length) return `<div class="page"><div class="runner"><h1>${esc(RUN.title)}</h1><p class="note">No questions available yet.</p></div></div>`;
+  return `<div class="page"><div class="runner" id="runner">${RUN.done ? resultHTML() : runQHTML()}</div></div>`;
+}
+function runQHTML() {
+  const R_ = RUN, i = R_.idx, item = R_.qs[i], q = item.q, a = R_.ans[i], chk = R_.checked[i];
+  const answered = R_.ans.filter(x => x !== null).length;
+  let body;
+  if (q.o) {
+    body = `<div class="opts">${R_.orders[i].map((oi, k) => { let c = ""; if (chk && R_.feedback) { if (oi === q.a) c = "right"; else if (oi === a) c = "wrong"; } else if (oi === a) c = "picked"; return `<button class="opt ${c}" data-act="rmc" data-oi="${oi}" ${chk && R_.feedback ? "disabled" : ""}><span class="k">${"ABCDEF"[k]}</span><span class="v">${esc(q.o[oi])}</span></button>`; }).join("")}</div>`;
+  } else {
+    const cls = chk && R_.feedback ? (isRight(q, a) ? "right" : "wrong") : "";
+    body = `<div class="tin"><input id="rin" class="${cls}" value="${esc(a ?? "")}" placeholder="Type your answer" autocomplete="off" spellcheck="false" autocapitalize="off" ${chk && R_.feedback ? "readonly" : ""} data-enter="run"></div>`;
+  }
+  const fb = chk && R_.feedback ? feedbackHTML(q, isRight(q, a)) : "";
+  const isLast = i === R_.qs.length - 1;
+  let actions;
+  if (R_.feedback) actions = chk ? `<button class="btn" data-act="rnext">${isLast ? "See results" : "Next"} ${ic("arrowr")}</button>` : `<button class="btn" data-act="rcheck" ${a === null || a === "" ? "disabled" : ""}>Check</button>`;
+  else actions = `${i > 0 ? `<button class="btn sec" data-act="rprev">${ic("arrowl")}Back</button>` : ""}<span style="flex:1"></span>${isLast ? `<button class="btn gold" data-act="rsubmit">Submit exam</button>` : `<button class="btn" data-act="rnext">Next ${ic("arrowr")}</button>`}`;
+  return `<div class="runner-top"><span class="note">${i + 1} / ${R_.qs.length}</span><div class="bar"><i style="width:${(R_.feedback ? i : answered) / R_.qs.length * 100}%"></i></div>${R_.end ? `<span class="timer" id="timer">–</span>` : ""}</div>
+    <div class="qcard"><div class="qnum"><span class="chip">${q.o ? "Multiple choice" : "Type the answer"}</span><span class="chip">Level ${item.L}</span></div><p class="qtext">${esc(q.q)}</p>${q.c ? `<div class="codeblock"><pre><code>${hl(q.c)}</code></pre></div>` : ""}${body}<div class="fb">${fb}</div></div>
+    <div class="row" style="margin-top:6px">${actions}</div>
+    ${!R_.feedback ? `<div class="qnav" aria-label="Jump to question">${R_.qs.map((_, k) => `<button class="${R_.ans[k] !== null && R_.ans[k] !== "" ? "ans" : ""} ${k === i ? "cur" : ""}" data-act="rjump" data-k="${k}">${k + 1}</button>`).join("")}</div><p class="note">Answered ${answered} of ${R_.qs.length}. You can jump between questions before submitting.</p>` : ""}`;
+}
+function finishRun(auto) {
+  const R_ = RUN; R_.done = true; clearInterval(timerHandle);
+  R_.results = R_.qs.map((it, k) => isRight(it.q, R_.ans[k] ?? ""));
+  R_.qs.forEach((it, k) => recordQ(it.id, R_.results[k], false));
+  const pct = Math.round(R_.results.filter(Boolean).length / R_.qs.length * 100);
+  R_.pct = pct; R_.auto = auto;
+  const key = (R_.kind === "quiz" ? "quiz-" : "exam-") + R_.ref, prevBest = S.best[key];
+  if (prevBest == null || pct > prevBest) { S.best[key] = pct; save.best(); }
+  if (pct >= 70 && !(prevBest >= 70)) { addXP(R_.kind === "quiz" ? 50 : 150, `${R_.title} passed`); confetti(); }
+  else activity();
+  render();
+}
+function resultHTML() {
+  const R_ = RUN, pass = R_.pct >= 70, right = R_.results.filter(Boolean).length;
+  const byL = {};
+  R_.qs.forEach((it, k) => { (byL[it.L] = byL[it.L] || [0, 0])[1]++; if (R_.results[k]) byL[it.L][0]++; });
+  const wrong = R_.qs.map((it, k) => [it, k]).filter(([, k]) => !R_.results[k]);
+  return `<div class="card result"><span class="chip ${pass ? "good" : "gold"}">${pass ? "Passed" : "Not passed yet"}${R_.auto ? " · time ran out" : ""}</span>
+    <div class="big" style="margin-top:14px">${R_.pct}%</div><p class="note">${right} of ${R_.qs.length} correct · 70% to pass</p>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="rretry">Try again</button><a class="btn sec" href="#quizzes">All quizzes</a></div>
+    ${Object.keys(byL).length > 1 ? `<div class="breakdown">${Object.entries(byL).map(([L, [r, t]]) => `<div><div class="spread note"><span>Level ${L} · ${esc(LV.find(l => l.n === +L).title)}</span><span>${r}/${t}</span></div><div class="bar ${r / t >= .7 ? "" : "gold"}"><i style="width:${r / t * 100}%"></i></div></div>`).join("")}</div>` : ""}</div>
+    ${wrong.length ? `<h2>Review your mistakes</h2><p class="note">These are now in your review list under Practice.</p>${wrong.map(([it, k]) => `<div class="qcard"><div class="qnum"><span class="chip">Level ${it.L}</span><a href="${lessonHref(QINDEX[it.id].f)}">${esc(QINDEX[it.id].f.l.t)}</a></div><p class="qtext">${esc(it.q.q)}</p>${it.q.c ? `<div class="codeblock"><pre><code>${hl(it.q.c)}</code></pre></div>` : ""}<p class="note" style="margin:0 0 8px">Your answer: <code class="mono">${esc(R_.ans[k] === null ? "(blank)" : it.q.o ? it.q.o[R_.ans[k]] : R_.ans[k])}</code></p>${feedbackHTML(it.q, false)}</div>`).join("")}` : `<p class="note" style="text-align:center;margin-top:16px">A perfect score. Nothing to review.</p>`}`;
+}
+
+/* ================= other views ================= */
+function viewPlayground() {
+  crumbs(`<b>Playground</b>`); stdinFor.play = "";
+  return `<div class="page"><div class="col" style="max-width:860px"><h1>Playground</h1><p class="lede">A scratchpad for experiments. Everything from the lessons works here, including numpy, pandas, sqlite3 and Pillow. Your code is saved in this browser.</p>
+    ${editorHTML("play", store.get("pp-play", "# Try anything\nfor i in range(1, 4):\n    print(f\"Round {i}\")"), {name: "playground.py", min: 14})}
+    <p class="note">For input(), type answers in Program input. Threads, the internet and windows (like charts) need your Mac.</p></div></div>`;
+}
+function titleLink(t) {
+  const f = FLAT.find(x => x.l.t === t);
+  return f ? `<a class="chip ${S.done.has(f.key) ? "good" : ""}" href="${lessonHref(f)}">L${f.L}·${f.i + 1} ${esc(t)}</a>` : `<span class="chip">${esc(t)}</span>`;
+}
+function viewSyllabus() {
+  crumbs(`<b>Syllabus</b>`);
+  const C = window.CURRICULA || [];
+  const objCount = C.reduce((s, c) => s + c.sections.reduce((a, sec) => a + sec.items.length, 0), 0);
+  const used = new Set(C.flatMap(c => c.sections.flatMap(s => s.items.flatMap(i => i.lessons))));
+  return `<div class="page"><div class="col"><h1>Syllabus and standards</h1>
+    <p class="lede">How the course lines up with the major Python curricula: ${objCount} objectives across ${C.length} curricula, each linked to the lessons that teach it. Green lessons are ones you've completed.</p>
+    <div class="callout">Every objective in these syllabi is taught in the course. No course can cover <em>all</em> of Python. The standard library alone has hundreds of modules, and libraries like pandas or Django are fields of their own. The final level points to where experts keep learning.</div>
+    ${C.map(c => `<details class="lv" style="margin-top:14px"><summary><div style="flex:1"><div style="font-weight:650">${esc(c.name)}</div><div class="note">${esc(c.about)}</div></div></summary><div style="padding:4px 18px 16px"><p class="note"><a href="${esc(c.url)}">Official page</a> (opens outside this page)</p>${c.sections.map(s => `<h3>${esc(s.title)}</h3>${s.items.map(it => `<div class="obj"><b>${esc(it.obj)}</b>${it.lessons.map(titleLink).join("")}</div>`).join("")}`).join("")}</div></details>`).join("")}
+    <h2>Beyond the syllabi</h2><p class="note">Lessons that go further than any of the curricula require.</p><div class="obj">${FLAT.filter(f => !used.has(f.l.t)).map(f => titleLink(f.l.t)).join("")}</div></div></div>`;
+}
+function viewMac() {
+  crumbs(`<b>On your Mac</b>`);
+  return `<div class="page"><div class="col"><h1>Coding on your MacBook</h1><p class="lede">Lessons run in the browser so you can start right away. Real projects live on your Mac, so set it up during Level 0. From Level 3 on, many lessons end with a Mac mission.</p>
+  <div class="prose"><ol>
+   <li><strong>Open Terminal.</strong> Press <code>⌘ Space</code>, type <code>Terminal</code>, press Enter.</li>
+   <li><strong>Check for Python.</strong> Run <code>python3 --version</code>. If macOS offers to install the command line developer tools, accept: they're from Apple, and include Git.</li>
+   <li><strong>Install the current Python.</strong> Download the latest Python 3 installer for macOS from <a href="https://www.python.org/downloads/">python.org/downloads</a> (opens outside this page). Apple's built-in copy is often older.</li>
+   <li><strong>Install a code editor.</strong> Get <a href="https://code.visualstudio.com/">Visual Studio Code</a>, then install the <em>Python</em> extension from Microsoft (<code>⌘ ⇧ X</code>).</li>
+   <li><strong>Make a practice folder:</strong> <code>mkdir ~/python-path</code>, then open it in VS Code with File → Open Folder.</li>
+   <li><strong>Run a file.</strong> Create <code>hello.py</code> with <code>print("Hello from my Mac")</code>, open VS Code's terminal (<code>Ctrl &#96;</code>), and run <code>python3 hello.py</code>.</li>
+  </ol>
+  <h3>Terminal basics</h3>
+  <table><tr><td><code>pwd</code></td><td>which folder you're in</td></tr><tr><td><code>ls</code></td><td>list files</td></tr><tr><td><code>cd name</code> / <code>cd ..</code></td><td>go into a folder / up one</td></tr><tr><td><code>python3 file.py</code></td><td>run a file</td></tr><tr><td><code>python3</code></td><td>interactive Python (<code>exit()</code> to leave)</td></tr><tr><td><code>Ctrl C</code></td><td>stop a running program</td></tr><tr><td><code>↑</code></td><td>previous command</td></tr></table>
+  <div class="callout blue"><strong>Stuck?</strong>"command not found" means Python isn't installed yet (step 3). Paste any error you don't understand to me; reading errors is a skill this course trains.</div></div></div></div>`;
+}
+
+/* ---------- touch key bar ---------- */
+const PYKEYS = ["⇥", "⇤", ":", "(", ")", "[", "]", "{", "}", '"', "'", "=", "_", ".", ",", "#", "+", "-", "*", "/", "<", ">", "!", "%", "\\"];
+const KEYNAMES = {"⇥": "indent", "⇤": "outdent"};
+function keyInsert(btn) {
+  const bar = btn.closest(".keys"), ta = document.getElementById(bar.dataset.for); if (!ta) return;
+  const k = btn.dataset.k, v = ta.value, s = ta.selectionStart ?? v.length, e = ta.selectionEnd ?? s;
+  if (k === "⇤") { const ls = v.lastIndexOf("\n", s - 1) + 1, m = v.slice(ls).match(/^ {1,4}/); if (m) { ta.value = v.slice(0, ls) + v.slice(ls + m[0].length); ta.selectionStart = ta.selectionEnd = Math.max(ls, s - m[0].length); } }
+  else { const ins = k === "⇥" ? "    " : k; ta.value = v.slice(0, s) + ins + v.slice(e); ta.selectionStart = ta.selectionEnd = s + ins.length; }
+  ta.focus({preventScroll: true}); ta.dispatchEvent(new Event("input", {bubbles: true}));
+}
+document.addEventListener("pointerdown", e => { const b = e.target.closest(".keys button"); if (!b) return; e.preventDefault(); keyInsert(b); });
+document.addEventListener("mousedown", e => { if (e.target.closest(".keys button")) e.preventDefault(); });
+
+/* ---------- installable app + offline ---------- */
+let deferredInstall = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const embedded = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; if (curView === "settings") render(); });
+addEventListener("appinstalled", () => { deferredInstall = null; toast("Installed. Find Python Path with your other apps."); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !embedded) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    const b = document.createElement("button"); b.className = "toast update";
+    b.innerHTML = ic("refresh") + "<span>A new version is ready. Tap to update.</span>"; b.onclick = () => location.reload();
+    $("#toasts").appendChild(b);
+  });
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+document.documentElement.classList.toggle("standalone", isStandalone());
+function installCard() {
+  let body, btn = "";
+  if (isStandalone()) body = "You're using the installed app. After Python has loaded once, lessons and code work offline.";
+  else if (embedded) body = "Install works from your own copy of Python Path on Netlify (it can't be installed from inside Claude). Open that address in Safari or Chrome.";
+  else if (deferredInstall) { body = "Add Python Path to this device as an app with its own icon and window. It works offline after the first load."; btn = `<button class="btn" data-act="install">${ic("install")}Install</button>`; }
+  else if (isIOS()) body = "In Safari, tap Share (the square with an arrow), then <b>Add to Home Screen</b>. It opens full screen, like any other app, and works offline after the first load.";
+  else if (/Mac/.test(navigator.platform)) body = "In Safari: <b>File → Add to Dock</b>. In Chrome: the install icon at the right end of the address bar. It gets its own window and Dock icon.";
+  else body = "In Chrome or Edge, use the install icon at the right end of the address bar.";
+  const note = isIOS() && !isStandalone() ? `<div class="note" style="margin-top:6px">The home-screen app keeps its own progress, separate from Safari. Export here and import there if you've already started.</div>` : "";
+  return `<div class="card flat"><div class="spread"><div><b>${ic("device")} Install the app</b><div class="note">${body}</div>${note}</div>${btn}</div></div>`;
+}
+function viewSettings() {
+  crumbs(`<b>Settings</b>`);
+  return `<div class="page"><div class="col"><h1>Settings</h1><p class="lede">Your progress lives in this browser. Use export and import to move it to another browser or device.</p>
+  ${installCard()}
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reading size</b><div class="note">Text size for lesson content.</div></div><div class="seg">${[["s", "Small"], ["m", "Medium"], ["l", "Large"]].map(([k, t]) => `<button class="${S.settings.read === k ? "on" : ""}" data-act="readsize" data-k="${k}">${t}</button>`).join("")}</div></div></div>
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Back up your progress</b><div class="note">Copy everything (lessons, answers, notes, XP) as text.</div></div><div class="row"><button class="btn sec" data-act="export">Export</button><button class="btn sec" data-act="import">Import</button></div></div></div>
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Keyboard shortcuts</b><div class="note"><kbd>⌘K</kbd> or <kbd>/</kbd> search · <kbd>⌘ Enter</kbd> run code · <kbd>N</kbd> / <kbd>P</kbd> next or previous lesson · <kbd>Esc</kbd> close</div></div></div></div>
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reset everything</b><div class="note">Clears all progress in this browser. This can't be undone.</div></div><button class="btn sec" data-act="reset" style="color:var(--bad)">Reset progress</button></div></div></div></div>`;
+}
+const KEYS = ["pp-done3", "pp-drafts3", "pp-notes", "pp-q", "pp-xp", "pp-days", "pp-best-scores", "pp-settings", "pp-best", "pp-bugs2", "pp-play", "pp-levels-done", "pp-upto"];
+function applyReadSize() { document.documentElement.style.setProperty("--read", {s: "15.5px", m: "17px", l: "19px"}[S.settings.read] || "17px"); }
+
+/* ================= palette ================= */
+const PAGES = NAV.map(([h, t]) => ({t, sub: "Page", href: "#" + h}));
+const PAL_ITEMS = [...PAGES, ...EXAMS.map(e => ({t: e.title, sub: "Exam", href: "#exam-" + e.id})), ...LV.map(l => ({t: `Level ${l.n} quiz`, sub: l.title, href: "#quiz-" + l.n})), ...FLAT.map(f => ({t: f.l.t, sub: `Level ${f.L} · lesson ${f.i + 1}`, href: lessonHref(f), body: (f.l.b + " " + (f.l.deeper || "") + " " + (f.l.terms || []).flat().join(" ")).replace(/<[^>]+>/g, " ").toLowerCase()}))];
+let palSel = 0, palRes = [];
+function openPal() { $("#palwrap").classList.add("open"); $("#palin").value = ""; renderPal(); setTimeout(() => $("#palin").focus(), 10); }
+function closePal() { $("#palwrap").classList.remove("open"); }
+function renderPal() {
+  const q = $("#palin").value.trim().toLowerCase();
+  if (!q) palRes = [...PAGES, {t: nextUp().l.t, sub: "Continue", href: lessonHref(nextUp())}];
+  else {
+    const words = q.split(/\s+/);
+    palRes = PAL_ITEMS.map(it => { const t = it.t.toLowerCase(); let s = 0; if (t.startsWith(q)) s += 10; if (t.includes(q)) s += 6; for (const w of words) { if (t.includes(w)) s += 3; else if (it.body && it.body.includes(w)) s += 1; else return null; } return [s, it]; }).filter(Boolean).sort((a, b) => b[0] - a[0]).slice(0, 30).map(x => x[1]);
+  }
+  palSel = 0;
+  $("#pallist").innerHTML = palRes.length ? palRes.map((it, k) => `<a class="pal-item ${k === 0 ? "sel" : ""}" href="${it.href}" data-k="${k}">${esc(it.t)}<small>${esc(it.sub)}</small></a>`).join("") : `<div class="pal-empty">No matches</div>`;
+}
+
+/* ================= router ================= */
+let ioToc = null;
+function render() {
+  const h = location.hash.slice(1) || "home";
+  let html, m; curLesson = null;
+  if ((m = h.match(/^l(\d+)-(\d+)$/))) { curView = "lesson"; html = viewLesson(+m[1], +m[2] - 1); }
+  else if ((m = h.match(/^course(?:-(\d+))?$/))) { curView = "course"; html = viewCourse(m[1] != null ? +m[1] : null); }
+  else if ((m = h.match(/^quiz-(\d+)$/))) { curView = "quizzes"; html = viewRun("quiz", m[1]); }
+  else if ((m = h.match(/^exam-(mid|final)$/))) { curView = "quizzes"; html = viewRun("exam", m[1]); }
+  else if (h === "practice") { curView = "practice"; html = viewPractice(); }
+  else if (h === "quizzes") { curView = "quizzes"; html = viewQuizzes(); }
+  else if (h === "playground") { curView = "playground"; html = viewPlayground(); }
+  else if (h === "syllabus") { curView = "syllabus"; html = viewSyllabus(); }
+  else if (h === "mac") { curView = "mac"; html = viewMac(); }
+  else if (h === "settings") { curView = "settings"; html = viewSettings(); }
+  else { curView = "home"; html = viewHome(); }
+  if (!/^(quiz|exam)-/.test(h) && RUN && !RUN.done) { RUN = null; clearInterval(timerHandle); }
+  const app = $("#app"); app.innerHTML = html;
+  enhanceCode(app); initEditors(app);
+  renderNav(); renderOutline(); renderSideFoot();
+  document.body.classList.remove("drawer");
+  if (RUN && RUN.end && !RUN.done) tickTimer();
+  if (ioToc) ioToc.disconnect();
+  if (curView === "lesson" && "IntersectionObserver" in window) {
+    ioToc = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { $$(".toc button").forEach(b => b.classList.toggle("on", b.dataset.to === e.target.id)); } }, {rootMargin: "-20% 0px -70% 0px"});
+    $$(".sect").forEach(s => ioToc.observe(s));
+  }
+  window.scrollTo(0, 0); onScroll();
+}
+function onScroll() {
+  $("#topbar").classList.toggle("scrolled", scrollY > 4);
+  const bar = $("#readbar");
+  if (curView === "lesson") { const max = document.documentElement.scrollHeight - innerHeight; bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + "%"; }
+  else bar.style.width = "0";
+}
+function rerunRunner() { const el = $("#runner"); if (el) { el.innerHTML = RUN.done ? resultHTML() : runQHTML(); enhanceCode(el); if (RUN.end && !RUN.done) tickTimer(); } }
+
+/* ================= events ================= */
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]");
+  if (e.target.closest(".pal-item")) { closePal(); return; }
+  if (!t) return;
+  const act = t.dataset.act;
+  if (act === "palette") { openPal(); return; }
+  if (act === "closepal") { if (e.target === t) closePal(); return; }
+  if (act === "closemodal") { if (e.target === t) closeModal(); return; }
+  if (act === "drawer") { document.body.classList.add("drawer"); return; }
+  if (act === "closedrawer") { document.body.classList.remove("drawer"); return; }
+  if (act === "run") { runEditor(t.dataset.id); return; }
+  if (act === "resetcode") { const ta = document.getElementById(t.dataset.id); ta.value = EDS[t.dataset.id].orig; syncEditor(ta); ta.dispatchEvent(new Event("input", {bubbles: true})); return; }
+  if (act === "copycode") { try { await navigator.clipboard.writeText(document.getElementById(t.dataset.id).value); toast("Code copied"); } catch (err) { toast("Copy isn't available here"); } return; }
+  if (act === "reveal") { const el = document.getElementById(t.dataset.target); el.hidden = !el.hidden; if (!el.hidden) enhanceCode(el); return; }
+  if (act === "toc") { document.getElementById(t.dataset.to).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); return; }
+  if (act === "markdone") { markDone(curLesson); t.textContent = "Completed"; t.classList.add("sec"); return; }
+  if (act === "mc") { answerLive(t.dataset.uid, t.dataset.oi); return; }
+  if (act === "tin") { answerLive(t.dataset.uid, document.getElementById("in-" + t.dataset.uid).value); return; }
+  if (act === "ptab") { practiceTab = t.dataset.tab; render(); return; }
+  if (act === "rvnext") { rIdx++; $("#game").innerHTML = reviewHTML(); enhanceCode($("#game")); renderNav(); return; }
+  if (act === "pans" && !pAnswered) {
+    pAnswered = true; const q = pq[pIdx % pq.length], right = t.dataset.ans === q.a;
+    $$('[data-act="pans"]').forEach(b => { b.disabled = true; if (b.dataset.ans === q.a) b.classList.add("right"); });
+    if (right) { pScore++; pStreak++; if (pStreak > S.streakBest) { S.streakBest = pStreak; store.set("pp-best", pStreak); } activity(); } else { t.classList.add("wrong"); pStreak = 0; }
+    $("#pfb").innerHTML = `<div class="callout ${right ? "good" : "bad"}"><strong>${right ? "Correct" : "Not this time"}</strong>${esc(q.why || "")}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="pnext">Next ${ic("arrowr")}</button></div>`;
+    return;
+  }
+  if (act === "pnext") { pIdx++; if (pIdx >= pq.length) { pq = shuffle(pq); pIdx = 0; } $("#game").innerHTML = predictHTML(); enhanceCode($("#game")); return; }
+  if (act === "bugskip") { bIdx++; $("#game").innerHTML = bugHTML(); initEditors($("#game")); return; }
+  if (act === "rmc") { RUN.ans[RUN.idx] = +t.dataset.oi; rerunRunner(); return; }
+  if (act === "rcheck") { RUN.checked[RUN.idx] = true; recordQ(RUN.qs[RUN.idx].id, isRight(RUN.qs[RUN.idx].q, RUN.ans[RUN.idx]), false); RUN.checked[RUN.idx] = true; rerunRunner(); return; }
+  if (act === "rnext") { if (RUN.idx === RUN.qs.length - 1) finishRun(false); else { RUN.idx++; rerunRunner(); } return; }
+  if (act === "rprev") { RUN.idx--; rerunRunner(); return; }
+  if (act === "rjump") { RUN.idx = +t.dataset.k; rerunRunner(); return; }
+  if (act === "rsubmit") {
+    const blank = RUN.ans.filter(x => x === null || x === "").length;
+    if (blank) { modal(`<h3>Submit with ${blank} unanswered?</h3><p class="note">Unanswered questions count as wrong.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Keep working</button><button class="btn gold" data-act="confirmsubmit">Submit</button></div>`); return; }
+    finishRun(false); return;
+  }
+  if (act === "confirmsubmit") { closeModal(); finishRun(false); return; }
+  if (act === "closemodalbtn") { closeModal(); return; }
+  if (act === "rretry") { const {kind, ref} = RUN; RUN = null; startRun(kind, kind === "quiz" ? +ref : ref); render(); return; }
+  if (act === "readsize") { S.settings.read = t.dataset.k; save.settings(); applyReadSize(); render(); return; }
+  if (act === "export") { const data = {}; for (const k of KEYS) data[k] = store.get(k, null); modal(`<h3>Export progress</h3><p class="note">Copy this text and keep it somewhere safe.</p><textarea readonly id="exp">${esc(JSON.stringify(data))}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Close</button><button class="btn" data-act="copyexp">Copy</button></div>`); return; }
+  if (act === "copyexp") { try { await navigator.clipboard.writeText($("#exp").value); toast("Copied"); } catch (err) { $("#exp").select(); toast("Select all and copy"); } return; }
+  if (act === "import") { modal(`<h3>Import progress</h3><p class="note">Paste exported text. This replaces the progress in this browser.</p><textarea id="imp" placeholder="Paste here"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" data-act="doimport">Import</button></div>`); return; }
+  if (act === "doimport") { try { const data = JSON.parse($("#imp").value); for (const k of KEYS) if (data[k] != null) store.set(k, data[k]); location.reload(); } catch (err) { toast("That text isn't valid progress data"); } return; }
+  if (act === "reset") { modal(`<h3>Reset all progress?</h3><p class="note">Lessons, answers, notes, XP and streaks in this browser will be erased.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" style="background:var(--bad)" data-act="doreset">Reset</button></div>`); return; }
+  if (act === "install" && deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (err) {} deferredInstall = null; render(); return; }
+  if (act === "doreset") { for (const k of KEYS) { try { localStorage.removeItem(k); } catch (err) {} } location.reload(); return; }
+  if (t.dataset.copy || t.dataset.copytext) { const pre = t.parentNode.querySelector("pre"); try { await navigator.clipboard.writeText(pre.textContent); t.textContent = "Copied"; setTimeout(() => t.textContent = "Copy", 1200); } catch (err) { toast("Copy isn't available here"); } }
+});
+document.addEventListener("click", async e => { const b = e.target.closest(".copybtn"); if (b && !b.dataset.act) { const pre = b.parentNode.querySelector("pre"); try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); } catch (err) { toast("Copy isn't available here"); } } });
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches(".ed-area textarea, .stdin textarea") && /[\u2018\u2019\u201A\u201C\u201D\u201E\u2013\u2014\u2026\u2032\u2033]/.test(t.value)) {
+    const c = t.selectionStart, before = straighten(t.value.slice(0, c));
+    t.value = before + straighten(t.value.slice(c)); t.selectionStart = t.selectionEnd = before.length;
+  }
+  if (t.matches(".ed-area textarea")) {
+    syncEditor(t);
+    if (t.id === "task" && curLesson) { S.drafts[curLesson.key] = t.value; save.drafts(); }
+    if (t.id === "play") store.set("pp-play", t.value);
+  }
+  if (t.id === "notes" && curLesson) { S.notes[curLesson.key] = t.value; save.notes(); }
+  if (t.id === "palin") renderPal();
+  if (t.id === "rin") { RUN.ans[RUN.idx] = t.value; const b = $('[data-act="rcheck"]'); if (b) b.disabled = !t.value.trim(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "olsel") { outlineLevel = +e.target.value; renderOutline(); }
+  if (e.target.id === "upto") { upTo = +e.target.value; store.set("pp-upto", upTo); resetPools(); render(); }
+});
+document.addEventListener("keydown", e => {
+  const t = e.target, typing = t.matches("input, textarea, select");
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palwrap").classList.contains("open") ? closePal() : openPal(); return; }
+  if (e.key === "Escape") { closePal(); closeModal(); document.body.classList.remove("drawer"); return; }
+  if ($("#palwrap").classList.contains("open") && t.id === "palin") {
+    const items = $$(".pal-item");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); palSel = (palSel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((el, k) => el.classList.toggle("sel", k === palSel)); items[palSel]?.scrollIntoView({block: "nearest"}); }
+    if (e.key === "Enter" && palRes[palSel]) { e.preventDefault(); location.hash = palRes[palSel].href; closePal(); }
+    return;
+  }
+  if (t.dataset && t.dataset.enter && e.key === "Enter") { e.preventDefault(); if (t.dataset.enter === "run") { const b = $('[data-act="rcheck"]') || $('[data-act="rnext"]'); if (b && !b.disabled) b.click(); } else answerLive(t.dataset.enter, t.value); return; }
+  if (t.matches(".ed-area textarea")) {
+    if (e.key === "Tab") { e.preventDefault(); const s = t.selectionStart, en = t.selectionEnd; t.value = t.value.slice(0, s) + "    " + t.value.slice(en); t.selectionStart = t.selectionEnd = s + 4; t.dispatchEvent(new Event("input", {bubbles: true})); }
+    else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); runEditor(t.id); }
+    else if (e.key === "Enter" && !e.shiftKey) { const s = t.selectionStart, before = t.value.slice(0, s), line = before.slice(before.lastIndexOf("\n") + 1); let ind = line.match(/^ */)[0]; if (/:\s*$/.test(line)) ind += "    "; e.preventDefault(); t.value = before + "\n" + ind + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 1 + ind.length; t.dispatchEvent(new Event("input", {bubbles: true})); }
+    return;
+  }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "/") { e.preventDefault(); openPal(); }
+  if (curView === "lesson" && curLesson && (e.key === "n" || e.key === "p")) { const i = FLAT.indexOf(curLesson) + (e.key === "n" ? 1 : -1); if (FLAT[i]) location.hash = lessonHref(FLAT[i]); }
+});
+addEventListener("scroll", onScroll, {passive: true});
+addEventListener("hashchange", render);
+if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $("#kbdhint").textContent = "Ctrl K";
+applyReadSize();
+render();
+}
+</script>
+</body>
+</html>
