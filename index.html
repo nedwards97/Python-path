@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Python Path">
+<meta name="apple-mobile-web-app-title" content="Code Path">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Python Path</title>
+<title>Code Path</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -251,6 +251,115 @@ details.lv .list{padding:12px}
 .obj a.chip{margin:3px 4px 3px 0}
 
 
+/* ---------- app home screen ---------- */
+html[data-mode=launcher] .side,html[data-mode=launcher] .main,html[data-mode=launcher] .tabbar,html[data-mode=launcher] .readbar,html[data-mode=launcher] .scrim{display:none!important}
+#launch{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.lbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left));padding-top:calc(12px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.lbrand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.lbar-r{display:flex;align-items:center;gap:6px}
+.lacct{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink2);text-decoration:none;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--surface)}
+.lacct svg.i{width:16px;height:16px;color:var(--good)}
+.lacct:hover{background:var(--hover)}
+.lmain{max-width:1180px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left)) 64px}
+.lhero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:56px 0 48px}
+.lhero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.03em;margin:10px 0 16px}
+.lhero .lede{font-size:17px;color:var(--ink2);max-width:560px}
+.lstats{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 28px}
+.lstats div{display:grid}.lstats b{font-size:24px;letter-spacing:-.02em}.lstats span{font-size:13px;color:var(--muted)}
+.lcont{display:inline-flex;align-items:center;gap:10px;padding:0 20px 0 10px;height:48px;font-size:15.5px;text-decoration:none}
+.lcont .ltile{width:30px;height:30px;font-size:11px;background:#fff;color:var(--lc)}
+.ltile{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:color-mix(in srgb,var(--lc) 16%,var(--surface));color:color-mix(in srgb,var(--lc) 78%,var(--ink));font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:-.03em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 30%,transparent)}
+.ltile.big{width:52px;height:52px;font-size:16px;border-radius:13px}
+.hello{--lc:#3572A5;position:relative;border-radius:16px;background:var(--ed-bg);border:1px solid var(--ed-line);box-shadow:var(--shadow-lg);overflow:hidden;transition:box-shadow .4s}
+.hello::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--lc);transition:background .4s}
+.hello-bar{display:flex;align-items:center;gap:7px;padding:14px 16px;border-bottom:1px solid var(--ed-line);font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.hello-bar i{width:11px;height:11px;border-radius:50%;background:var(--line2)}.hello-bar span{margin-left:8px}
+.hello-code{margin:0;padding:26px 20px 30px;font:500 16px/1.6 "JetBrains Mono",monospace;color:var(--ed-ink);white-space:pre-wrap;word-break:break-word;min-height:96px}
+.hello-gut{color:var(--ed-gutter);margin-right:18px;user-select:none}
+.hello-code .ts{color:var(--t-s)}
+.caret{display:inline-block;width:2px;height:1.15em;background:var(--lc);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hello-out{display:flex;gap:14px;align-items:center;padding:12px 20px;border-top:1px solid var(--ed-line);background:var(--surface2);font-size:12.5px;color:var(--muted)}
+.hello-out code{font:500 14px "JetBrains Mono",monospace;color:var(--ink)}
+.hello-dots{display:flex;gap:5px;justify-content:center;padding:12px}
+.hello-dots i{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background .3s,transform .3s}
+.hello-dots i.on{background:var(--lc);transform:scale(1.35)}
+.lsec-h{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 16px}
+.lsec-h h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:10px;text-align:left;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.lcard:hover{border-color:var(--line2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.lcard[hidden]{display:none}
+.lcard.soon{background:color-mix(in srgb,var(--surface) 55%,var(--bg))}
+.lcard.soon .ltile{filter:saturate(.55)}
+.lhead{display:flex;gap:12px;align-items:center}
+.lname{font-weight:650;font-size:16.5px;letter-spacing:-.01em}
+.lmeta{font-size:12.5px;color:var(--muted)}
+.ltag{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.45}
+.luses{margin:0;font-size:13px;color:var(--muted);line-height:1.45;flex:1}
+.lbadges{display:flex;gap:6px;flex-wrap:wrap}
+.lbadge{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.lbadge.app{background:var(--good-soft);color:var(--good)}.lbadge.mac{background:var(--accent-soft);color:var(--accent)}.lbadge.soon{background:var(--gold-soft);color:light-dark(#8a6400,#e8c565)}
+.lprog{height:5px;border-radius:99px;background:var(--surface2);overflow:hidden}.lprog i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.lfoot .go{color:var(--accent);font-weight:600}.lfoot .muted{font-size:12.5px}
+.lpaths{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lpath{padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.lpath p{margin:4px 0 14px;font-size:14px;color:var(--muted)}
+.lchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lchip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:550;color:var(--ink);text-decoration:none;background:var(--surface)}
+.lchip .ltile{width:24px;height:24px;font-size:9.5px;border-radius:7px}
+.lchip.soon{color:var(--muted);border-style:dashed}
+a.lchip:hover{background:var(--hover)}
+.lchain .arrow{color:var(--muted);font-size:13px}
+.lfine{margin-top:36px;text-align:center;font-size:13px;color:var(--muted)}
+#ltoasts .toast{max-width:420px}
+@media (max-width:980px){.lhero{grid-template-columns:1fr;gap:32px;padding:36px 0 28px}.hello{max-width:560px}}
+@media (max-width:600px){.lacct span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lstats{gap:20px}.lgrid,.lpaths{grid-template-columns:1fr}.hello-code{font-size:14px}.lsec-h .seg{width:100%}.lsec-h .seg button{flex:1;padding-left:6px;padding-right:6px}}
+
+/* ---------- language switcher ---------- */
+.langbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;margin-right:6px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.langbtn:hover{background:var(--hover)}
+.langbtn .ltile{width:28px;height:28px;font-size:10.5px;border-radius:7px}
+.langbtn svg.i{width:15px;height:15px;color:var(--muted)}
+.langmenu{position:fixed;z-index:60;width:320px;max-height:min(70vh,560px);overflow:auto;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line2);box-shadow:var(--shadow-lg);display:none}
+.langmenu.open{display:block;animation:pop .14s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.langmenu a,.langmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.langmenu a:hover,.langmenu button:hover{background:var(--hover)}
+.langmenu .ltile{width:30px;height:30px;font-size:10.5px;border-radius:8px}
+.langmenu .lm-n{flex:1;display:grid;line-height:1.25}.langmenu .lm-n small{color:var(--muted);font-size:12px}
+.langmenu .cur{background:var(--accent-soft)}
+.langmenu .soon{color:var(--muted)}.langmenu .soon .ltile{filter:saturate(.5);opacity:.75}
+.langmenu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.langmenu .lm-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 8px 4px}
+@media (max-width:600px){.langbtn .lb-n{display:none}.langbtn{padding-right:6px}.langmenu{left:12px!important;right:12px;width:auto}}
+
+/* page preview (web lessons) */
+.preview{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.preview::before{content:"Page preview";position:absolute;top:0;right:0;padding:3px 9px;font:600 11px Inter,system-ui,sans-serif;color:#6a7079;background:#f0f0ec;border-bottom-left-radius:8px}
+.preview iframe{display:block;width:100%;height:230px;border:0;background:#fff}
+
+/* accounts + sync */
+.syncbadge[hidden]{display:none}
+.syncbadge:not([hidden])+.pystat{margin-left:0}
+.syncbadge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);padding:5px 9px;border-radius:999px;text-decoration:none}
+.syncbadge:hover{background:var(--hover)}
+.syncbadge svg.i{width:16px;height:16px}
+.syncbadge.ok svg.i,.syncbadge.idle svg.i{color:var(--good)}
+.syncbadge.error{color:var(--bad)}
+.syncbadge.syncing svg.i{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.syncbadge span{display:none}}
+.acct b svg.i,.card b svg.i{vertical-align:-3px;margin-right:4px}
+.fld{display:grid;gap:6px;margin:12px 0}
+.fld span{font-size:13px;font-weight:600;color:var(--ink2)}
+.fld input{height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--surface);font-size:16px}
+.fld input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.formerr{color:var(--bad);font-size:14px;min-height:20px}
+.linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;padding:6px 0}
+.rcode{font:600 20px/1.4 "JetBrains Mono",monospace;letter-spacing:.04em;text-align:center;padding:16px;border:1px dashed var(--line2);border-radius:var(--r);background:var(--surface2);user-select:all;-webkit-user-select:all}
+
 /* ---------- device tuning ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
@@ -325,36 +434,34 @@ a,button,summary,select,label{touch-action:manipulation}
 window.ADD=(n,after,...ls)=>{const L=LEVELS.find(l=>l.n===n);const i=after===null?-1:L.lessons.findIndex(x=>x.t===after);if(after!==null&&i<0)throw new Error("ADD anchor missing: "+after);L.lessons.splice(i+1,0,...ls);};
 window.MORE=(n,o)=>{const L=LEVELS.find(l=>l.n===n);L.predict=(L.predict||[]).concat(o.predict||[]);L.bugs=(L.bugs||[]).concat(o.bugs||[]);};
 window.DETAIL=(t,o)=>{for(const L of LEVELS){const l=L.lessons.find(x=>x.t===t);if(l){Object.assign(l,o);return;}}throw new Error("DETAIL: no lesson "+t);};</script>
-<script src="levels/l0.js"></script>
-<script src="levels/l1.js"></script>
-<script src="levels/l2.js"></script>
-<script src="levels/l3.js"></script>
-<script src="levels/l4.js"></script>
-<script src="levels/l5.js"></script>
-<script src="levels/l6.js"></script>
-<script src="levels/l7.js"></script>
-<script src="levels/x0.js"></script>
-<script src="levels/x1.js"></script>
-<script src="levels/x2.js"></script>
-<script src="levels/x3.js"></script>
-<script src="levels/x4.js"></script>
-<script src="levels/x5.js"></script>
-<script src="levels/x6.js"></script>
-<script src="levels/x7.js"></script>
-<script src="levels/d0.js"></script>
-<script src="levels/d1.js"></script>
-<script src="levels/d2.js"></script>
-<script src="levels/d3.js"></script>
-<script src="levels/d4.js"></script>
-<script src="levels/d5.js"></script>
-<script src="levels/d6.js"></script>
-<script src="levels/d7.js"></script>
-<script src="levels/curriculum.js"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="catalog.js"></script>
+<script>
+/* Decide what to open: the app home screen, or one course (and load only that course's files). */
+(function () {
+  const params = new URLSearchParams(location.search), hash = location.hash.slice(1);
+  const dev = params.get("dev") === "1";   // lets a course in development be opened for testing
+  const ready = id => !!(id && window.CATALOG_BY[id] && (window.CATALOG_BY[id].status === "ready" || (dev && window.CATALOG_BY[id].files)));
+  let saved = null; try { saved = JSON.parse(localStorage.getItem("pp-lang")); } catch (e) {}
+  let lang = params.get("l"), mode = "course";
+  if (!ready(lang)) {
+    if (hash && hash !== "start") lang = ready(saved) ? saved : "python";   // old links like #l0-2 still open a course
+    else mode = "launcher";
+  }
+  window.PP_MODE = mode; window.PP_LANG = mode === "course" ? lang : null;
+  document.documentElement.dataset.mode = mode;
+  if (mode !== "course") return;
+  try { localStorage.setItem("pp-lang", JSON.stringify(lang)); } catch (e) {}
+  const C = window.CATALOG_BY[lang];
+  document.title = C.name + " · Code Path";
+  for (const f of C.files) document.write('<script src="courses/' + lang + '/' + f + '.js"><\/script>');
+  if (lang === "python") document.write('<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script>');
+})();
+</script>
+<script src="sync-merge.js"></script>
 </head>
 <body>
 <aside class="side" id="side" aria-label="Course navigation">
-  <a class="brand" href="#home"><span class="brand-mark"><svg class="i" viewBox="0 0 24 24" style="stroke:#fff;width:16px;height:16px"><path d="M4 17l5-6 4 4 7-9"/></svg></span><span class="bt">Python Path</span></a>
+  <a class="brand" href="./" title="All courses"><span class="brand-mark"><svg class="i" viewBox="0 0 24 24" style="stroke:#fff;width:16px;height:16px"><path d="M4 17l5-6 4 4 7-9"/></svg></span><span class="bt">Code Path</span></a>
   <button class="searchbtn" data-act="palette"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="bt">Search lessons</span><kbd id="kbdhint">⌘K</kbd></button>
   <nav class="nav" id="nav"></nav>
   <div class="outline" id="outline"></div>
@@ -365,8 +472,10 @@ window.DETAIL=(t,o)=>{for(const L of LEVELS){const l=L.lessons.find(x=>x.t===t);
 <div class="main">
   <header class="topbar" id="topbar">
     <button class="iconbtn menubtn" data-act="drawer" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="langbtn" id="langbtn" data-act="langmenu" aria-haspopup="menu" aria-expanded="false"></button>
     <div class="crumbs" id="crumbs"></div>
-    <div class="pystat" id="pystat"><i></i><span id="pytxt">Loading Python…</span></div>
+    <a class="syncbadge" id="syncbadge" href="#settings" hidden></a>
+    <div class="pystat" id="pystat"><i></i><span id="pytxt">Loading…</span></div>
     <button class="iconbtn" data-act="palette" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   </header>
   <main id="app"></main>
@@ -374,10 +483,12 @@ window.DETAIL=(t,o)=>{for(const L of LEVELS){const l=L.lessons.find(x=>x.t===t);
 <nav class="tabbar" id="tabbar"></nav>
 <div class="overlay" id="palwrap" data-act="closepal"><div class="palette" role="dialog" aria-label="Search"><input id="palin" placeholder="Search lessons, topics and pages…" autocomplete="off" spellcheck="false"><div class="pal-list" id="pallist"></div></div></div>
 <div class="overlay" id="modalwrap" data-act="closemodal"><div class="modal" role="dialog" id="modal"></div></div>
+<div class="langmenu" id="langmenu" role="menu" aria-label="Choose a language"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<script src="launcher.js"></script>
 <script>
-{
+if (window.PP_MODE === "course") {
 /* ================= data ================= */
 const LV = window.LEVELS.sort((a, b) => a.n - b.n);
 const FLAT = [];
@@ -389,8 +500,30 @@ for (const f of FLAT) (f.l.qs || []).forEach((q, j) => { QINDEX[f.key + "#" + j]
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LANG = window.PP_LANG, LC = window.CATALOG_BY[LANG], COURSE = window.COURSE || {};
+const RAW = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* Each course keeps its own lessons, answers, notes and scores (Python's keys stay unsuffixed for older installs).
+   XP, streak days and settings are shared across every language. */
+const SCOPED = new Set(["pp-done3", "pp-drafts3", "pp-notes", "pp-q", "pp-best-scores", "pp-levels-done", "pp-bugs2", "pp-play", "pp-upto"]);
+const sk = k => (LANG !== "python" && SCOPED.has(k) ? k + "@" + LANG : k);
+const store = {get: (k, d) => RAW.get(sk(k), d), set: (k, v) => RAW.set(sk(k), v), del: k => RAW.del(sk(k))};
+/* Sync change tracking: every save is stamped so devices can merge edit by edit. */
+const SYNC_ENTRY = ["pp-drafts3", "pp-notes", "pp-q"], SYNC_WHOLE = ["pp-settings", "pp-play", "pp-upto"];
+const SYNCED = window.PPMerge ? PPMerge.SYNC_KEYS : [];
+let syncMeta = store.get("pp-sync-meta", {}), onLocalChange = () => {};
+const rawSet = store.set;
+store.set = function (k, v) {
+  if (SYNC_ENTRY.includes(k)) {
+    const old = store.get(k, {}) || {}, now = Date.now(), mk = sk(k), m = syncMeta[mk] = syncMeta[mk] || {};
+    for (const e of Object.keys(v || {})) if (JSON.stringify(old[e]) !== JSON.stringify(v[e])) m[e] = now;
+    rawSet("pp-sync-meta", syncMeta);
+  } else if (SYNC_WHOLE.includes(k)) { syncMeta[sk(k)] = Date.now(); rawSet("pp-sync-meta", syncMeta); }
+  rawSet(k, v);
+  if (SYNCED.includes(k)) onLocalChange(k);
+};
 const ICON = {
+  chev:'<path d="M7 10l5 5 5-5"/>',
+  cloud:'<path d="M7 18a4.5 4.5 0 01-.5-9 6 6 0 0111.4 1.5A3.8 3.8 0 0117.5 18z"/>', cloudoff:'<path d="M7 18a4.5 4.5 0 01-.5-9 6 6 0 0111.4 1.5A3.8 3.8 0 0117.5 18z"/><path d="M4 4l16 16"/>',
   refresh:'<path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v5h-5"/>', install:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>', device:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/>',
   home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>', book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>', trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M10 15h4M9 20h6M12 13v7"/>',
@@ -424,6 +557,12 @@ const save = {
   q: () => store.set("pp-q", S.q), xp: () => store.set("pp-xp", S.xp), days: () => store.set("pp-days", S.days), best: () => store.set("pp-best-scores", S.best),
   settings: () => store.set("pp-settings", S.settings), levels: () => store.set("pp-levels-done", S.seenLevels)
 };
+/* XP is a ledger of what each device earned; the total is the sum, so syncing never loses or double-counts it. */
+const DEVICE = store.get("pp-device", null) || (() => { const id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 36); store.set("pp-device", id); return id; })();
+let LEDGER = store.get("pp-xp-ledger", null);
+if (!LEDGER || typeof LEDGER !== "object") { LEDGER = {[DEVICE]: S.xp}; store.set("pp-xp-ledger", LEDGER); }
+const ledgerTotal = () => Object.values(LEDGER).reduce((a, b) => a + (+b || 0), 0);
+S.xp = ledgerTotal();
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function activity() { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save.days(); renderSideFoot(); } }
 function streak() {
@@ -432,7 +571,7 @@ function streak() {
   for (;;) { const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-function addXP(n, msg) { S.xp += n; save.xp(); activity(); toast(msg, n); renderSideFoot(); }
+function addXP(n, msg) { LEDGER[DEVICE] = (LEDGER[DEVICE] || 0) + n; store.set("pp-xp-ledger", LEDGER); S.xp = ledgerTotal(); save.xp(); activity(); toast(msg, n); renderSideFoot(); }
 function levelOf(key) { return +key.split(":")[0]; }
 function levelProgress(n) { const lv = LV.find(l => l.n === n); const d = lv.lessons.filter(l => S.done.has(n + ":" + l.t)).length; return {d, t: lv.lessons.length}; }
 function nextUp() { return FLAT.find(f => !S.done.has(f.key)) || FLAT[0]; }
@@ -565,7 +704,7 @@ def __pp_run(src, check, stdin_text=""):
 `;
 let py = null;
 const loaded = new Set();
-const ready = (async () => {
+const ready = LANG !== "python" ? Promise.resolve(false) : (async () => {
   try {
     if (typeof loadPyodide !== "function") throw new Error("blocked");
     py = await loadPyodide();
@@ -588,22 +727,117 @@ async function runPy(src, check, stdin) {
   const f = py.globals.get("__pp_run");
   try { return JSON.parse(f(src, check || "", stdin || "")); } finally { f.destroy(); }
 }
+/* ================= JavaScript runtime ================= */
+function runJS(src, check, stdin) {
+  return new Promise(resolve => {
+    let w;
+    try { w = new Worker("runtimes/js-worker.js"); }
+    catch (e) { resolve({out: "", err: {type: "Error", msg: "The JavaScript engine couldn't start here: " + e.message, line: null}, ok: null, fb: ""}); return; }
+    const t = setTimeout(() => { w.terminate(); resolve({out: "", err: {type: "TimeoutError", msg: "Your code ran for more than 5 seconds without finishing.", line: null}, ok: null, fb: ""}); }, 5000);
+    w.onmessage = e => { clearTimeout(t); w.terminate(); resolve(e.data); };
+    w.onerror = e => { clearTimeout(t); w.terminate(); e.preventDefault && e.preventDefault(); resolve({out: "", err: {type: "Error", msg: e.message || "The JavaScript engine stopped unexpectedly.", line: null}, ok: null, fb: ""}); };
+    w.postMessage({src, check: check || "", stdin: stdin || ""});
+  });
+}
+let JS_CORE = null;
+const DOMLISTEN = {};
+const PREVIEW_CSS = "html{color-scheme:light}body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:16px;color:#17191c;background:#fff}button,input,select{font:inherit}button{padding:6px 14px;border-radius:8px;border:1px solid #c8c8c2;background:#f4f4f1;cursor:pointer}input{padding:6px 10px;border:1px solid #c8c8c2;border-radius:8px}";
+let HTML_HELPERS = null;
+function learnerDoc(code, scripts) {
+  const tail = (scripts || "");
+  if (!/^\s*<!doctype/i.test(code)) code = "<!doctype html>" + code;  // always standards mode, as on real sites
+  if (/<\/body>/i.test(code)) return code.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => tail + "</body>");
+  return code + tail;
+}
+const pageDoc = (page, scripts) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${PREVIEW_CSS}</style></head><body>${page || ""}${scripts || ""}</body></html>`;
+async function runDOM(id, src, check, page, whole) {
+  if (whole && HTML_HELPERS === null) {
+    try { const r = await fetch("runtimes/html-helpers.js"); if (!r.ok) throw new Error(r.status); HTML_HELPERS = await r.text(); }
+    catch (e) { return {out: "", err: {type: "Error", msg: "Couldn't load the page checker. Check your connection and try again.", line: null}, ok: null, fb: ""}; }
+  }
+  if (!JS_CORE) {
+    try { const r = await fetch("runtimes/js-core.js"); if (!r.ok) throw new Error(r.status); JS_CORE = await r.text(); }
+    catch (e) { return {out: "", err: {type: "Error", msg: "Couldn't load the JavaScript engine for the page preview. Check your connection and try again.", line: null}, ok: null, fb: ""}; }
+  }
+  const box = document.getElementById(id + "-pv"), token = Math.random().toString(36).slice(2);
+  const js = s => JSON.stringify(s).replace(/<\//g, "<\\/").replace(/<!--/g, "<\\!--");
+  const scripts = `<script>${JS_CORE.replace(/<\/script/gi, "<\\/script")}<\/script><script>(async () => { const r = await PPJS.run(${js(src)}, ${js(check || "")}, "", {protect: true, realTimers: true, onWrite: s => parent.postMessage({pp: ${js(token)}, line: s}, "*")}); parent.postMessage({pp: ${js(token)}, done: r}, "*"); })();<\/script>`;
+  if (DOMLISTEN[id]) removeEventListener("message", DOMLISTEN[id]);
+  return new Promise(resolve => {
+    let finished = false;
+    const t = setTimeout(() => { if (!finished) { finished = true; resolve({out: "", err: {type: "TimeoutError", msg: "The page didn't finish running within 6 seconds.", line: null}, ok: null, fb: ""}); } }, 6000);
+    DOMLISTEN[id] = e => {
+      if (!e.data || e.data.pp !== token) return;
+      if (e.data.done && !finished) { finished = true; clearTimeout(t); resolve(e.data.done); }
+      else if (e.data.line != null) { const o = document.getElementById(id + "-out"); if (o) o.textContent += (o.textContent ? "\n" : "") + e.data.line; }
+    };
+    addEventListener("message", DOMLISTEN[id]);
+    const f = document.createElement("iframe");
+    f.setAttribute("sandbox", "allow-scripts allow-forms"); f.title = "Page preview";
+    f.srcdoc = whole ? learnerDoc(page, `<script>${HTML_HELPERS.replace(/<\/script/gi, "<\\/script")}<\/script>` + scripts) : pageDoc(page, scripts);
+    box.innerHTML = ""; box.appendChild(f);
+  });
+}
+/* ================= SQL runtime (SQLite via sql.js in a worker) ================= */
+let SQLW = null, SQLSEQ = 0, SQL_OK = false;
+function runSQL(src, check, cfg) {
+  return new Promise(resolve => {
+    const fail = msg => resolve({out: "", err: {type: "Error", msg, line: null}, ok: null, fb: ""});
+    let w;
+    try { w = SQLW || (SQLW = new Worker("runtimes/sql-worker.js")); }
+    catch (e) { fail("The SQL engine couldn't start here: " + e.message); return; }
+    const id = ++SQLSEQ, lesson = cfg.f && cfg.f.l;
+    const t = setTimeout(() => { w.terminate(); SQLW = null; fail(SQL_OK ? "Your query ran for more than 8 seconds. Is a recursive query missing its stopping condition?" : "SQLite took too long to load. Check your connection and try again."); }, SQL_OK ? 8000 : 25000);
+    w.onmessage = e => { if (!e.data || e.data.id !== id) return; clearTimeout(t); if (e.data.ready) SQL_OK = true; resolve(e.data.r); };
+    w.onerror = e => { clearTimeout(t); e.preventDefault && e.preventDefault(); w.terminate(); SQLW = null; fail("SQLite couldn't load. It downloads the first time you open this course (about 1 MB), so check your connection and try again."); };
+    w.postMessage({id, src, check: cfg.on === "lesson" ? check : "", solution: cfg.on === "lesson" && lesson ? lesson.s : null, db: cfg.db || (lesson && lesson.db) || null});
+  });
+}
+let TSW = null, TSSEQ = 0, TS_OK = false;
+function runTS(src, check, stdin, cfg) {
+  return new Promise(resolve => {
+    const fail = msg => resolve({out: "", err: {type: "Error", msg, line: null}, ok: null, fb: ""});
+    let w;
+    try { w = TSW || (TSW = new Worker("runtimes/ts-worker.js")); }
+    catch (e) { fail("The TypeScript engine couldn't start here: " + e.message); return; }
+    const id = ++TSSEQ;
+    const t = setTimeout(() => { w.terminate(); TSW = null; resolve(TS_OK ? {out: "", err: {type: "TimeoutError", msg: "Your code ran for more than 6 seconds without finishing.", line: null}, ok: null, fb: ""} : {out: "", err: {type: "Error", msg: "The TypeScript compiler took too long to load. Check your connection and try again.", line: null}, ok: null, fb: ""}); }, TS_OK ? 6000 : 45000);
+    w.onmessage = e => { if (!e.data || e.data.id !== id) return; clearTimeout(t); if (e.data.ready) TS_OK = true; resolve(e.data.r); };
+    w.onerror = e => { clearTimeout(t); e.preventDefault && e.preventDefault(); w.terminate(); TSW = null; fail("The TypeScript engine stopped unexpectedly: " + (e.message || "unknown error")); };
+    w.postMessage({id, src, check: check || "", stdin: stdin || "", checkOnErrors: !!(cfg && cfg.f && cfg.f.l && cfg.f.l.checkOnErrors)});
+  });
+}
+const RUNNERS = {
+  typescript: (id, src, check, stdin, cfg) => runTS(src, check, stdin, cfg),
+  htmlcss: (id, src, check, stdin, cfg) => runDOM(id, "", check, src, true).then(r => (r.err || r.out ? r : {...r, out: ""})),
+  sql: (id, src, check, stdin, cfg) => runSQL(src, check, cfg),
+  python: (id, src, check, stdin) => runPy(src, check, stdin),
+  javascript: (id, src, check, stdin, cfg) => (cfg.page != null ? runDOM(id, src, check, cfg.page) : runJS(src, check, stdin)),
+};
 function errHTML(e) {
   const where = e.line ? "Line " + e.line + " · " : "";
-  return `<div class="callout bad"><strong>${esc(where + e.type)}</strong>${esc(FRIENDLY[e.type] || FRIENDLY.RuntimeError || "")}<div class="mono">${esc(e.msg)}</div></div>`;
+  return `<div class="callout bad"><strong>${esc(where + e.type)}</strong>${esc((LANG === "python" ? FRIENDLY : COURSE.friendly || {})[e.type] || (LANG === "python" ? FRIENDLY.RuntimeError : (COURSE.friendly || {}).Error) || "")}<div class="mono">${esc(e.msg)}</div></div>`;
 }
 
 /* ================= highlighter ================= */
-const KW = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case".split(" "));
-const BI = new Set("print len range int float str bool list dict set tuple type isinstance issubclass input open sum min max abs round sorted reversed enumerate zip map filter any all super object property staticmethod classmethod hasattr getattr setattr id hash iter next repr ord chr bin hex oct format vars dir help callable frozenset bytes bytearray Exception ValueError TypeError KeyError IndexError ZeroDivisionError NameError RuntimeError StopIteration self cls".split(" "));
-const TOK = /(#[^\n]*)|((?:[rRbBuUfFtT]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(@[A-Za-z_][\w.]*)|(\b(?:0[xXoObB][\da-fA-F_]+|\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?j?)\b)|([A-Za-z_]\w*)/g;
+const HLC = (LC && LC.hl) || {style: "py", kw: "", bi: ""};
+const KW = new Set(HLC.kw.split(" ").filter(Boolean)), BI = new Set(HLC.bi.split(" ").filter(Boolean));
+const TOKS = {
+  py: /(#[^\n]*)|((?:[rRbBuUfFtT]{1,2})?(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?))|(@[A-Za-z_][\w.]*)|(\b(?:0[xXoObB][\da-fA-F_]+|\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?j?)\b)|([A-Za-z_]\w*)/g,
+  c: /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)|(@[A-Za-z_][\w.]*|#[ \t]*[a-z]+)|(\b(?:0[xXbBoO][\da-fA-F_]+|\d[\d_']*\.?\d*(?:[eE][+-]?\d+)?[fFlLuUnmd]*)\b)|([A-Za-z_$][\w$]*!?)/g,
+  sql: /(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|('(?:''|[^'])*'?)|(@\w+|:\w+|\$\d+|\?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g,
+  sh: /(#[^\n]*)|("(?:\\.|[^"\\])*"?|'[^']*'?)|(\$\{?[\w@#?*!-]+\}?)|(\b\d+\b)|([A-Za-z_][\w-]*)/g,
+  html: /(<!--[\s\S]*?(?:-->|$)|\/\*[\s\S]*?(?:\*\/|$))|("[^"]*"?|'[^']*'?)|(<\/?[A-Za-z][\w-]*|\/?>)|(#[0-9a-fA-F]{3,8}\b|\b\d+(?:\.\d+)?(?:px|rem|em|%|vh|vw|fr|ms|s|deg)?\b)|([A-Za-z_-][\w-]*)/g,
+};
+const TOK = TOKS[HLC.style] || TOKS.py, KW_CI = HLC.style === "sql";
+const DEFS = new Set(["def", "class", "function", "fn", "func", "fun", "struct", "interface", "enum", "trait", "type"]);
 function hl(code) {
   let out = "", last = 0, prev = "";
   code.replace(TOK, (m, com, str, dec, num, name, idx) => {
     out += esc(code.slice(last, idx)); last = idx + m.length;
     let cls = "";
     if (com) cls = "tc"; else if (str) cls = "ts"; else if (dec) cls = "td"; else if (num) cls = "tn";
-    else if (name) cls = KW.has(name) ? "tk" : (prev === "def" || prev === "class") ? "tf" : BI.has(name) ? "tb" : "";
+    else if (name) { const nm = KW_CI ? name.toLowerCase() : name; cls = KW.has(nm) ? "tk" : DEFS.has(prev) ? "tf" : BI.has(nm) ? "tb" : ""; }
     out += cls ? `<span class="${cls}">${esc(m)}</span>` : esc(m);
     if (name) prev = name; else if (!/^\s*$/.test(m)) prev = "";
     return m;
@@ -625,18 +859,19 @@ function enhanceCode(root) {
 const stdinFor = {};
 const EDS = {};
 function editorHTML(id, code, o = {}) {
-  EDS[id] = {orig: code, check: o.check || "", on: o.on || "", f: o.f || null};
+  EDS[id] = {orig: code, check: o.check || "", on: o.on || "", f: o.f || null, page: o.page != null ? o.page : null, db: o.db || null};
+  const inputRe = new RegExp(COURSE.inputRe || "input\\(");
   const n = Math.max(code.split("\n").length, o.min || 4);
   return `<div class="ed" id="ed-${id}">
-    <div class="ed-top"><span class="fname">${esc(o.name || "main.py")}</span>
+    <div class="ed-top"><span class="fname">${esc(o.name || COURSE.file || "main." + LC.ext)}</span>
       <button class="iconbtn" data-act="copycode" data-id="${id}" title="Copy code" aria-label="Copy code">${ic("copy")}</button>
       <button class="iconbtn" data-act="resetcode" data-id="${id}" title="Reset to the original" aria-label="Reset code">${ic("reset")}</button></div>
     <div class="ed-body"><div class="ed-gut" id="gut-${id}" aria-hidden="true"></div>
-      <div class="ed-area"><pre id="hl-${id}" aria-hidden="true"></pre><textarea id="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${esc(o.aria || "Python code editor")}" rows="${n}">${esc(code)}</textarea></div></div>
-    <details class="stdin" ${/input\(/.test(code) || stdinFor[id] ? "open" : ""}><summary>Program input · one line per input() call</summary><textarea id="${id}-in" spellcheck="false" aria-label="Program input">${esc(stdinFor[id] || "")}</textarea></details>
-    <div class="keys" data-for="${id}" aria-label="Python keys">${PYKEYS.map(k => `<button type="button" tabindex="-1" data-k="${esc(k)}" aria-label="${KEYNAMES[k] || "insert " + esc(k)}">${esc(k)}</button>`).join("")}</div>
+      <div class="ed-area"><pre id="hl-${id}" aria-hidden="true"></pre><textarea id="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${esc(o.aria || LC.name + " code editor")}" rows="${n}">${esc(code)}</textarea></div></div>
+    <details class="stdin" ${o.page != null || COURSE.noInput || COURSE.wholePage ? "hidden" : ""} ${inputRe.test(code) || stdinFor[id] ? "open" : ""}><summary>Program input · ${esc(COURSE.inputLabel || "one line per input() call")}</summary><textarea id="${id}-in" spellcheck="false" aria-label="Program input">${esc(stdinFor[id] || "")}</textarea></details>
+    <div class="keys" data-for="${id}" aria-label="${esc(LC.name)} keys">${(COURSE.keys || PYKEYS).map(k => `<button type="button" tabindex="-1" data-k="${esc(k)}" aria-label="${KEYNAMES[k] || "insert " + esc(k)}">${esc(k)}</button>`).join("")}</div>
     <div class="ed-foot"><button class="btn sm" data-act="run" data-id="${id}">${ic("play")}${esc(o.label || "Run")}</button><span class="hint">⌘ Enter to run · Tab indents</span></div>
-  </div><div class="out" id="${id}-out" aria-live="polite"></div><div class="msg" id="${id}-msg"></div>`;
+  </div>${o.page != null || COURSE.wholePage ? `<div class="preview" id="${id}-pv"><iframe sandbox="allow-scripts" title="Page preview" srcdoc="${esc(COURSE.wholePage ? learnerDoc(code) : pageDoc(o.page))}"></iframe></div>` : ""}<div class="out" id="${id}-out" aria-live="polite"></div><div class="msg" id="${id}-msg"></div>`;
 }
 function syncEditor(ta) {
   const id = ta.id, pre = document.getElementById("hl-" + id), gut = document.getElementById("gut-" + id);
@@ -654,10 +889,11 @@ async function runEditor(id) {
   const out = document.getElementById(id + "-out"), msg = document.getElementById(id + "-msg");
   const btn = document.querySelector(`[data-act="run"][data-id="${id}"]`), cfg = EDS[id] || {};
   btn.disabled = true; out.textContent = ""; msg.innerHTML = "";
-  if (!py) out.textContent = "Starting Python (the first run takes a few seconds)…";
-  if (/\b(numpy|pandas|PIL)\b/.test(ta.value)) out.textContent = "Loading libraries (the first time can take 10–20 seconds)…";
+  if (LANG === "python" && !py) out.textContent = "Starting Python (the first run takes a few seconds)…";
+  if (LANG === "python" && /\b(numpy|pandas|PIL)\b/.test(ta.value)) out.textContent = "Loading libraries (the first time can take 10–20 seconds)…";
   const inBox = document.getElementById(id + "-in");
-  const r = await runPy(ta.value, cfg.check || "", inBox ? inBox.value : "");
+  const runner = RUNNERS[LANG];
+  const r = runner ? await runner(id, ta.value, cfg.check || "", inBox ? inBox.value : "", cfg) : {out: "", err: {type: "Error", msg: "This course's code runs on your Mac. Follow the Mac mission below.", line: null}, ok: null, fb: ""};
   btn.disabled = false; activity();
   out.textContent = r.out;
   if (r.err) { msg.innerHTML = errHTML(r.err); return; }
@@ -729,6 +965,7 @@ function renderOutline() {
 }
 function renderSideFoot() {
   $("#sidefoot").innerHTML = `<div><b>${streak()}</b>day streak</div><div><b>${S.xp.toLocaleString()}</b>XP</div><div><b>${S.done.size}/${TOTAL}</b>lessons</div>`;
+  if (typeof renderSyncBadge === "function") renderSyncBadge();
 }
 
 /* ================= view: home ================= */
@@ -741,7 +978,7 @@ function viewHome() {
   return `<div class="page"><div class="col" style="max-width:1000px">
     <div class="eyebrow">${new Date().toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"})}</div>
     <h1>${greet}.</h1>
-    <p class="lede">${started ? "Pick up where you left off. Short, regular sessions beat long, rare ones." : "A complete Python course, from your first line of code to expert level. Start with lesson 1; it takes five minutes."}</p>
+    <p class="lede">${started ? "Pick up where you left off. Short, regular sessions beat long, rare ones." : "A complete " + LC.name + " course, from your first line of code to expert level. Start with lesson 1; it takes five minutes."}</p>
     <div class="hero"><div>
       <div class="eyebrow"><span class="chip blue">Level ${nx.L} · ${esc(LV.find(l => l.n === nx.L).title)}</span><span>${nx.l.m} min</span></div>
       <h2>${esc(nx.l.t)}</h2>
@@ -786,9 +1023,9 @@ function viewLesson(L, i) {
   html += `<section class="sect" id="s-learn"><div class="prose">${l.b}</div></section>`; secs.push(["learn", "Lesson"]);
   if (l.deeper) html += sec("deeper", "Go deeper", "layers", `<div class="prose">${l.deeper}</div>`);
   if (l.terms) html += sec("terms", "Key terms", "book", `<dl class="terms">${l.terms.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>`);
-  if (l.ex) html += sec("example", "Example", "code", `<p class="note" style="margin:0">Run it, then change something and predict the result before running again.</p>${editorHTML("ex", l.ex, {name: "example.py"})}`);
+  if (l.ex) html += sec("example", "Example", "code", `${l.db && COURSE.schemas && COURSE.schemas[l.db] ? `<details class="stdin schema"><summary>Tables in the ${esc(l.db)} database</summary><pre class="mono" style="margin:0;padding:10px 14px;white-space:pre-wrap;font-size:13px">${esc(COURSE.schemas[l.db])}</pre></details>` : ""}<p class="note" style="margin:0">Run it, then change something and predict the result before running again.</p>${editorHTML("ex", l.ex, {page: l.exPage, db: l.db,name: "example." + LC.ext})}`);
   if (l.task) {
-    html += sec("task", l.project ? "Build it" : "Your turn", "pen", `<div class="tasks prose" style="font-size:calc(var(--read) - 1px)">${l.task}</div>${editorHTML("task", draft, {label: "Run & check", check: (Array.isArray(l.ck) ? l.ck.join("\n") : l.ck) || "pass", on: "lesson", f, name: "your_turn.py", min: 6})}
+    html += sec("task", l.project ? "Build it" : "Your turn", "pen", `<div class="tasks prose" style="font-size:calc(var(--read) - 1px)">${l.task}</div>${editorHTML("task", draft, {page: l.page, db: l.db,label: "Run & check", check: (Array.isArray(l.ck) ? l.ck.join("\n") : l.ck) || "pass", on: "lesson", f, name: "your_turn." + LC.ext, min: 6})}
       <div class="row" style="margin-top:12px">${l.h ? `<button class="btn ghost sm" data-act="reveal" data-target="hint">${ic("bulb")}Hint</button>` : ""}${l.s ? `<button class="btn ghost sm" data-act="reveal" data-target="sol">${ic("code")}Show a solution</button>` : ""}</div>
       ${l.h ? `<div class="callout" id="hint" hidden><strong>Hint</strong>${esc(l.h)}</div>` : ""}
       ${l.s ? `<div id="sol" hidden><div class="codeblock"><pre><code>${hl(l.s)}</code></pre><button class="copybtn" data-copytext="sol">Copy</button></div><p class="note">Other answers can be just as right. If yours passed, it's correct.</p></div>` : ""}`);
@@ -856,23 +1093,23 @@ function bugHTML() {
   if (!bq.length) return `<p class="note">No bugs at this level yet.</p>`;
   const b = bq[bIdx % bq.length]; stdinFor.bug = "";
   return `<div class="note" style="margin-bottom:6px">Bug ${bIdx % bq.length + 1} of ${bq.length} · Level ${b.L} · squashed ${store.get("pp-bugs2", []).length} of ${POOL_B.length}</div>
-  <div class="callout"><strong>Fix the code so it prints:</strong><div class="mono" style="opacity:1">${esc(b.o)}</div></div>
-  ${editorHTML("bug", b.c, {label: "Run fix", on: "bug", name: "buggy.py"})}
+  <div class="callout"><strong>${b.v ? "Fix the code so that:" : "Fix the code so it prints:"}</strong><div class="${b.v ? "" : "mono"}" style="opacity:1">${esc(b.o)}</div></div>
+  ${editorHTML("bug", b.c, {label: "Run fix", on: "bug", name: "buggy." + LC.ext, check: b.v ? "assert(" + b.v + ", " + JSON.stringify("Not fixed yet: " + b.o) + ");" : ""})}
   <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="reveal" data-target="bughint">${ic("bulb")}Hint</button><span style="flex:1"></span><button class="btn sec sm" data-act="bugskip">Skip</button><button class="btn sm" id="bugnext" data-act="bugskip" disabled>Next bug</button></div>
   <div class="callout" id="bughint" hidden>${esc(b.tip)}</div>`;
 }
 function bugResult(r, msg) {
   const b = bq[bIdx % bq.length];
-  if (r.out.trim() === b.o.trim()) {
+  if (b.v ? r.ok === true : (r.val != null ? r.val : r.out).trim() === b.o.trim()) {
     msg.innerHTML = `<div class="callout good"><strong>Squashed</strong>Exactly the expected output.</div>`;
     const id = POOL_B.indexOf(b), s = store.get("pp-bugs2", []); if (!s.includes(id)) { s.push(id); store.set("pp-bugs2", s); addXP(10, "Bug squashed"); }
     $("#bugnext").disabled = false;
-  } else msg.innerHTML = `<div class="callout bad"><strong>It runs, but the output isn't right yet</strong><div class="mono">Expected:\n${esc(b.o)}</div></div>`;
+  } else msg.innerHTML = b.v ? `<div class="callout bad"><strong>Not fixed yet</strong>${esc(r.fb || b.o)}</div>` : `<div class="callout bad"><strong>It runs, but the output isn't right yet</strong><div class="mono">Expected:\n${esc(b.o)}</div></div>`;
 }
 
 /* ================= view: quizzes & exams ================= */
 const EXAMS = [
-  {id: "mid", title: "Midterm exam", levels: [0, 1, 2, 3], n: 30, mins: 45, about: "Levels 0–3: foundations, core Python, problem solving and intermediate Python."},
+  {id: "mid", title: "Midterm exam", levels: [0, 1, 2, 3], n: 30, mins: 45, about: (COURSE.exams || {}).mid || "Levels 0–3: foundations, core Python, problem solving and intermediate Python."},
   {id: "final", title: "Final exam", levels: [0, 1, 2, 3, 4, 5, 6, 7], n: 50, mins: 90, about: "The whole course, weighted evenly across all eight levels."}
 ];
 const levelPool = n => FLAT.filter(f => f.L === n).flatMap(f => (f.l.qs || []).map((q, j) => ({q, id: f.key + "#" + j, L: n})));
@@ -956,9 +1193,9 @@ function resultHTML() {
 /* ================= other views ================= */
 function viewPlayground() {
   crumbs(`<b>Playground</b>`); stdinFor.play = "";
-  return `<div class="page"><div class="col" style="max-width:860px"><h1>Playground</h1><p class="lede">A scratchpad for experiments. Everything from the lessons works here, including numpy, pandas, sqlite3 and Pillow. Your code is saved in this browser.</p>
-    ${editorHTML("play", store.get("pp-play", "# Try anything\nfor i in range(1, 4):\n    print(f\"Round {i}\")"), {name: "playground.py", min: 14})}
-    <p class="note">For input(), type answers in Program input. Threads, the internet and windows (like charts) need your Mac.</p></div></div>`;
+  return `<div class="page"><div class="col" style="max-width:860px"><h1>Playground</h1><p class="lede">${LANG === "python" ? `A scratchpad for experiments. Everything from the lessons works here, including numpy, pandas, sqlite3 and Pillow. Your code is saved in this browser.` : esc(COURSE.playNote || "A scratchpad for experiments. Your code is saved on this device.")}</p>
+    ${editorHTML("play", store.get("pp-play", COURSE.playground || "# Try anything\nfor i in range(1, 4):\n    print(f\"Round {i}\")"), {name: "playground." + LC.ext, min: 14})}
+    <p class="note">${LANG === "python" ? "For input(), type answers in Program input. Threads, the internet and windows (like charts) need your Mac." : esc(COURSE.playFoot || "")}</p></div></div>`;
 }
 function titleLink(t) {
   const f = FLAT.find(x => x.l.t === t);
@@ -970,12 +1207,13 @@ function viewSyllabus() {
   const objCount = C.reduce((s, c) => s + c.sections.reduce((a, sec) => a + sec.items.length, 0), 0);
   const used = new Set(C.flatMap(c => c.sections.flatMap(s => s.items.flatMap(i => i.lessons))));
   return `<div class="page"><div class="col"><h1>Syllabus and standards</h1>
-    <p class="lede">How the course lines up with the major Python curricula: ${objCount} objectives across ${C.length} curricula, each linked to the lessons that teach it. Green lessons are ones you've completed.</p>
+    <p class="lede">How the course lines up with the major ${esc(LC.name)} curricula: ${objCount} objectives across ${C.length} curricula, each linked to the lessons that teach it. Green lessons are ones you've completed.</p>
     <div class="callout">Every objective in these syllabi is taught in the course. No course can cover <em>all</em> of Python. The standard library alone has hundreds of modules, and libraries like pandas or Django are fields of their own. The final level points to where experts keep learning.</div>
     ${C.map(c => `<details class="lv" style="margin-top:14px"><summary><div style="flex:1"><div style="font-weight:650">${esc(c.name)}</div><div class="note">${esc(c.about)}</div></div></summary><div style="padding:4px 18px 16px"><p class="note"><a href="${esc(c.url)}">Official page</a> (opens outside this page)</p>${c.sections.map(s => `<h3>${esc(s.title)}</h3>${s.items.map(it => `<div class="obj"><b>${esc(it.obj)}</b>${it.lessons.map(titleLink).join("")}</div>`).join("")}`).join("")}</div></details>`).join("")}
     <h2>Beyond the syllabi</h2><p class="note">Lessons that go further than any of the curricula require.</p><div class="obj">${FLAT.filter(f => !used.has(f.l.t)).map(f => titleLink(f.l.t)).join("")}</div></div></div>`;
 }
 function viewMac() {
+  if (LANG !== "python") { crumbs(`<b>On your Mac</b>`); return `<div class="page"><div class="col">${COURSE.mac || "<h1>On your Mac</h1>"}</div></div>`; }
   crumbs(`<b>On your Mac</b>`);
   return `<div class="page"><div class="col"><h1>Coding on your MacBook</h1><p class="lede">Lessons run in the browser so you can start right away. Real projects live on your Mac, so set it up during Level 0. From Level 3 on, many lessons end with a Mac mission.</p>
   <div class="prose"><ol>
@@ -1010,7 +1248,7 @@ const isStandalone = () => matchMedia("(display-mode: standalone)").matches || n
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const embedded = (() => { try { return window.top !== window; } catch (e) { return true; } })();
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; if (curView === "settings") render(); });
-addEventListener("appinstalled", () => { deferredInstall = null; toast("Installed. Find Python Path with your other apps."); });
+addEventListener("appinstalled", () => { deferredInstall = null; toast("Installed. Find Code Path with your other apps."); });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !embedded) {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -1025,25 +1263,195 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 document.documentElement.classList.toggle("standalone", isStandalone());
 function installCard() {
   let body, btn = "";
-  if (isStandalone()) body = "You're using the installed app. After Python has loaded once, lessons and code work offline.";
-  else if (embedded) body = "Install works from your own copy of Python Path on Netlify (it can't be installed from inside Claude). Open that address in Safari or Chrome.";
-  else if (deferredInstall) { body = "Add Python Path to this device as an app with its own icon and window. It works offline after the first load."; btn = `<button class="btn" data-act="install">${ic("install")}Install</button>`; }
+  if (isStandalone()) body = "You're using the installed app. After a course has loaded once, its lessons and code work offline.";
+  else if (embedded) body = "Install works from your own copy of Code Path on Netlify (it can't be installed from inside Claude). Open that address in Safari or Chrome.";
+  else if (deferredInstall) { body = "Add Code Path to this device as an app with its own icon and window. It works offline after the first load."; btn = `<button class="btn" data-act="install">${ic("install")}Install</button>`; }
   else if (isIOS()) body = "In Safari, tap Share (the square with an arrow), then <b>Add to Home Screen</b>. It opens full screen, like any other app, and works offline after the first load.";
   else if (/Mac/.test(navigator.platform)) body = "In Safari: <b>File → Add to Dock</b>. In Chrome: the install icon at the right end of the address bar. It gets its own window and Dock icon.";
   else body = "In Chrome or Edge, use the install icon at the right end of the address bar.";
   const note = isIOS() && !isStandalone() ? `<div class="note" style="margin-top:6px">The home-screen app keeps its own progress, separate from Safari. Export here and import there if you've already started.</div>` : "";
   return `<div class="card flat"><div class="spread"><div><b>${ic("device")} Install the app</b><div class="note">${body}</div>${note}</div>${btn}</div></div>`;
 }
+/* ---------- accounts + cloud sync ---------- */
+const API_OK = !embedded && /^https?:$/.test(location.protocol);
+const auth0 = store.get("pp-auth", null) || {};
+const SYNC = {token: auth0.token || null, email: auth0.email || null, gen: store.get("pp-sync-gen", 0), last: store.get("pp-sync-last", 0),
+  seen: store.get("pp-sync-seen", 0), dirty: store.get("pp-sync-dirty", false), status: "idle", err: "", timer: 0, inflight: null, again: false, pendingRender: false};
+function setSync(status, err) { SYNC.status = status; SYNC.err = err || ""; renderSyncBadge(); if (curView === "settings" && !document.activeElement?.matches("input, textarea")) { const c = $("#acctcard"); if (c) c.outerHTML = accountCard(); } }
+function agoText(t) { if (!t) return "never"; const s = (Date.now() - t) / 1000; return s < 45 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(t).toLocaleDateString(); }
+const SYNC_TEXT = {syncing: "Syncing…", ok: "Synced", offline: "Offline · will sync when connected", error: "Sync paused", idle: "Synced"};
+function renderSyncBadge() {
+  const b = $("#syncbadge"); if (!b) return;
+  if (!SYNC.token) { b.hidden = true; return; }
+  b.hidden = false; b.className = "syncbadge " + SYNC.status;
+  b.title = SYNC.status === "error" ? SYNC.err : (SYNC_TEXT[SYNC.status] || "") + " · last synced " + agoText(SYNC.last);
+  b.innerHTML = ic(SYNC.status === "offline" ? "cloudoff" : SYNC.status === "error" ? "warn" : SYNC.status === "syncing" ? "refresh" : "cloud") + `<span>${SYNC.status === "syncing" ? "Syncing" : SYNC.status === "offline" ? "Offline" : SYNC.status === "error" ? "Paused" : "Synced"}</span>`;
+}
+function syncedKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (PPMerge.validKey(k)) out.push(k); } } catch (e) {} return out; }
+function localState() { const keys = {}; for (const k of syncedKeys()) { const v = RAW.get(k, undefined); if (v !== undefined) keys[k] = v; } return {keys, meta: syncMeta}; }
+function snapshot() { return JSON.stringify(localState().keys); }
+function applyState(state) {
+  const before = snapshot();
+  const incoming = state.keys || {};
+  for (const k of syncedKeys()) if (!(k in incoming)) RAW.del(k);
+  for (const k of Object.keys(incoming)) if (PPMerge.validKey(k)) RAW.set(k, incoming[k]);
+  syncMeta = state.meta || {}; rawSet("pp-sync-meta", syncMeta);
+  S.done = new Set(store.get("pp-done3", [])); S.drafts = store.get("pp-drafts3", {}); S.notes = store.get("pp-notes", {}); S.q = store.get("pp-q", {});
+  S.days = store.get("pp-days", []); S.best = store.get("pp-best-scores", {}); S.settings = Object.assign({read: "m"}, store.get("pp-settings", {}));
+  S.streakBest = store.get("pp-best", 0); S.seenLevels = store.get("pp-levels-done", []); upTo = store.get("pp-upto", 0);
+  LEDGER = store.get("pp-xp-ledger", null) || {}; if (!(DEVICE in LEDGER)) { LEDGER[DEVICE] = 0; rawSet("pp-xp-ledger", LEDGER); }
+  S.xp = ledgerTotal(); rawSet("pp-xp", S.xp);
+  if (snapshot() !== before) refreshAfterSync();
+}
+function refreshAfterSync() {
+  applyReadSize(); renderSideFoot(); renderNav(); renderOutline();
+  const busy = document.activeElement?.matches("input, textarea") || ["quiz", "exam"].includes(curView);
+  if (busy) SYNC.pendingRender = true; else { const y = scrollY; render(); scrollTo(0, y); }
+}
+document.addEventListener("focusout", () => setTimeout(() => { if (SYNC.pendingRender && !document.activeElement?.matches("input, textarea") && !["quiz", "exam"].includes(curView)) { SYNC.pendingRender = false; const y = scrollY; render(); scrollTo(0, y); } }, 50));
+async function api(path, opts = {}) {
+  const r = await fetch("api/" + path, Object.assign({headers: Object.assign({"content-type": "application/json"}, SYNC.token ? {authorization: "Bearer " + SYNC.token} : {})}, opts));
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error(j.error || (r.status === 404 ? "The sync server isn't set up on this site yet." : "Couldn't reach the sync server.")), {status: r.status});
+  return j;
+}
+async function syncNow(why) {
+  if (!SYNC.token || !API_OK) return;
+  if (!navigator.onLine) { setSync("offline"); return; }
+  if (SYNC.inflight) { SYNC.again = true; return SYNC.inflight; }
+  clearTimeout(SYNC.timer);
+  setSync("syncing");
+  SYNC.inflight = (async () => {
+    try {
+      const replace = store.get("pp-sync-replace", false);
+      let res;
+      if (!replace && !SYNC.dirty && SYNC.gen && why === "poll") {
+        res = await api("progress?since=" + SYNC.seen);
+        if (res.unchanged) { SYNC.last = Date.now(); store.set("pp-sync-last", SYNC.last); setSync("ok"); return; }
+      }
+      SYNC.dirty = false; store.set("pp-sync-dirty", false);
+      const sent = localState();
+      res = await api("progress", {method: "POST", body: JSON.stringify({state: sent, gen: SYNC.gen, mode: replace ? "replace" : "merge"}), keepalive: why === "leave" && JSON.stringify(sent).length < 60000});
+      if (replace) store.set("pp-sync-replace", false);
+      const resetElsewhere = SYNC.gen && res.gen > SYNC.gen && !replace;
+      applyState(resetElsewhere ? res.state : PPMerge.mergeState(res.state, localState()));
+      if (resetElsewhere) toast("Progress was reset from another device.");
+      SYNC.gen = res.gen; SYNC.seen = res.updatedAt; SYNC.last = Date.now();
+      store.set("pp-sync-gen", SYNC.gen); store.set("pp-sync-seen", SYNC.seen); store.set("pp-sync-last", SYNC.last);
+      setSync("ok");
+    } catch (err) {
+      SYNC.dirty = true; store.set("pp-sync-dirty", true);
+      if (err.status === 401) { signOut(true); return; }
+      if (!navigator.onLine || err.name === "TypeError") setSync("offline"); else setSync("error", err.message);
+    } finally {
+      SYNC.inflight = null;
+      if (SYNC.again) { SYNC.again = false; scheduleSync(1500); }
+    }
+  })();
+  return SYNC.inflight;
+}
+function scheduleSync(ms) { if (!SYNC.token) return; clearTimeout(SYNC.timer); SYNC.timer = setTimeout(() => syncNow("change"), ms); }
+onLocalChange = () => { if (!SYNC.token) return; SYNC.dirty = true; rawSet("pp-sync-dirty", true); if (SYNC.status === "ok" || SYNC.status === "idle") { SYNC.status = "idle"; } scheduleSync(4000); };
+addEventListener("online", () => syncNow("online"));
+addEventListener("offline", () => SYNC.token && setSync("offline"));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && SYNC.dirty) syncNow("leave");
+  if (document.visibilityState === "visible" && Date.now() - SYNC.last > 20000) syncNow("poll");
+});
+addEventListener("pagehide", () => { if (SYNC.dirty) syncNow("leave"); });
+setInterval(() => { if (document.visibilityState === "visible") syncNow(SYNC.dirty ? "change" : "poll"); }, 60000);
+function signedIn(j, isNew) {
+  SYNC.token = j.token; SYNC.email = j.email; SYNC.gen = 0; SYNC.seen = 0;
+  store.set("pp-auth", {token: j.token, email: j.email}); store.set("pp-sync-gen", 0);
+  renderSideFoot();
+  return syncNow("login").then(() => { if (!isNew) toast(S.done.size ? "Signed in. Your progress is synced." : "Signed in."); });
+}
+function signOut(expired) {
+  SYNC.token = null; SYNC.email = null; SYNC.gen = 0; clearTimeout(SYNC.timer);
+  for (const k of ["pp-auth", "pp-sync-gen", "pp-sync-seen", "pp-sync-last", "pp-sync-dirty", "pp-sync-replace"]) store.del(k);
+  setSync("idle"); renderSideFoot();
+  if (expired) toast("Your sign-in expired. Sign in again to keep syncing.");
+  if (curView === "settings") render();
+}
+function accountCard() {
+  if (!API_OK) return `<div class="card flat" id="acctcard"><b>${ic("cloud")} Account &amp; sync</b><div class="note">Accounts work on your own copy of Code Path on Netlify. Open that address to sign in and sync across your devices.</div></div>`;
+  if (!SYNC.token) return `<div class="card flat acct" id="acctcard"><div class="spread"><div><b>${ic("cloud")} Sync across your devices</b><div class="note">Create a free account to keep your lessons, answers, notes and XP in step on your iPad, Mac and phone. Everything still works offline and catches up when you reconnect.</div></div><div class="row"><button class="btn sec" data-act="acct-signin">Sign in</button><button class="btn" data-act="acct-signup">Create account</button></div></div></div>`;
+  const st = SYNC.status === "error" ? `<span style="color:var(--bad)">${esc(SYNC.err)}</span>` : SYNC.status === "offline" ? "Offline. Changes are saved here and will sync when you reconnect." : SYNC.status === "syncing" ? "Syncing…" : "Up to date · last synced " + agoText(SYNC.last);
+  return `<div class="card flat acct" id="acctcard"><div class="spread"><div><b>${ic("cloud")} Signed in as ${esc(SYNC.email)}</b><div class="note">${st}</div></div><div class="row"><button class="btn sec" data-act="sync-now" ${SYNC.status === "syncing" ? "disabled" : ""}>${ic("refresh")}Sync now</button><button class="btn sec" data-act="signout">Sign out</button></div></div></div>`;
+}
+function authForm(kind, msg) {
+  const T = {signin: ["Sign in", "Welcome back. Your progress from other devices will be combined with this one."], signup: ["Create account", "Your current progress on this device becomes the start of your account."], recover: ["Reset your password", "Use the recovery code you saved when you created your account."]}[kind];
+  modal(`<form id="authform" data-kind="${kind}" novalidate><h3>${T[0]}</h3><p class="note">${T[1]}</p>
+    <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required value="${esc(SYNC.lastEmail || "")}"></label>
+    ${kind === "recover" ? `<label class="fld"><span>Recovery code</span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required></label>` : ""}
+    <label class="fld"><span>${kind === "recover" ? "New password" : "Password"}</span><input name="password" type="password" autocomplete="${kind === "signin" ? "current-password" : "new-password"}" minlength="8" required></label>
+    ${kind !== "signin" ? `<div class="note" style="margin-top:-4px">At least 8 characters.</div>` : ""}
+    <div class="formerr" id="autherr">${msg ? esc(msg) : ""}</div>
+    <div class="row" style="justify-content:space-between;margin-top:14px;flex-wrap:wrap">
+      <div class="row">${kind === "signin" ? `<button type="button" class="linkbtn" data-act="acct-recover">Forgot password?</button>` : `<button type="button" class="linkbtn" data-act="acct-signin">I have an account</button>`}</div>
+      <div class="row"><button type="button" class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" type="submit">${T[0]}</button></div>
+    </div></form>`);
+  setTimeout(() => $("#authform input")?.focus(), 50);
+}
+function showRecovery(code, email) {
+  modal(`<h3>Save your recovery code</h3><p class="note">If you forget your password, this code is the only way back into <b>${esc(email)}</b>. Save it in your Notes or password manager. You'll only see it once.</p>
+    <div class="rcode" id="rcode">${esc(code)}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sec" data-act="copy-rc">${ic("copy")}Copy</button><button class="btn" data-act="closemodalbtn">I've saved it</button></div>`);
+}
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "authform") return;
+  e.preventDefault();
+  const f = e.target, kind = f.dataset.kind, btn = f.querySelector('[type="submit"]'), err = $("#autherr");
+  const email = f.email.value.trim(), password = f.password.value; SYNC.lastEmail = email;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Enter a valid email address."; return; }
+  if (password.length < 8 && kind !== "signin") { err.textContent = "Use a password with at least 8 characters."; return; }
+  if (!navigator.onLine) { err.textContent = "You're offline. Connect to the internet to sign in."; return; }
+  btn.disabled = true; btn.textContent = "Working…"; err.textContent = "";
+  try {
+    if (kind === "signup") { const j = await api("signup", {method: "POST", body: JSON.stringify({email, password})}); await signedIn(j, true); showRecovery(j.recoveryCode, j.email); toast("Account created. Progress synced."); }
+    else if (kind === "signin") { const j = await api("login", {method: "POST", body: JSON.stringify({email, password})}); closeModal(); await signedIn(j); }
+    else { const j = await api("recover", {method: "POST", body: JSON.stringify({email, recoveryCode: f.code.value, newPassword: password})}); await signedIn(j, true); showRecovery(j.recoveryCode, j.email); toast("Password changed. Here's your new recovery code."); }
+    if (curView === "settings") { const c = $("#acctcard"); if (c) c.outerHTML = accountCard(); }
+  } catch (ex) { err.textContent = ex.message; btn.disabled = false; btn.textContent = {signin: "Sign in", signup: "Create account", recover: "Reset your password"}[kind]; }
+});
+if (SYNC.token && API_OK) { renderSyncBadge(); setTimeout(() => syncNow("open"), 800); }
+window.__pp = {get FLAT() { return FLAT; }, get S() { return S; }, save, get SYNC() { return SYNC; }, get LEDGER() { return LEDGER; }, syncNow, markDone};  // for automated tests
+/* ---------- language switcher ---------- */
+const tileHTML = c => `<span class="ltile" style="--lc:${c.color}">${esc(c.mono)}</span>`;
+const courseURL = (id, hash) => location.pathname + "?l=" + id + "#" + (hash || "home");
+function renderLangBtn() { const b = $("#langbtn"); if (b) b.innerHTML = tileHTML(LC) + `<span class="lb-n">${esc(LC.name)}</span>` + ic("chev"); }
+function langMenuHTML() {
+  const all = CATALOG.slice().sort((a, b) => a.order - b.order), ready = all.filter(c => c.status === "ready"), soon = all.filter(c => c.status !== "ready");
+  const doneOf = c => (RAW.get(c.id === "python" ? "pp-done3" : "pp-done3@" + c.id, []) || []).length;
+  return `<a href="${location.pathname}" role="menuitem">${ic("home")}<span class="lm-n">All courses<small>The Code Path home screen</small></span></a><hr>
+    <div class="lm-h">Ready</div>${ready.map(c => `<a href="${courseURL(c.id)}" role="menuitem" class="${c.id === LANG ? "cur" : ""}">${tileHTML(c)}<span class="lm-n">${esc(c.name)}<small>${doneOf(c)}/${c.lessons} lessons${c.id === LANG ? " · current" : ""}</small></span></a>`).join("")}
+    ${soon.length ? `<div class="lm-h">In development</div>${soon.map(c => `<button type="button" role="menuitem" class="soon" data-act="langsoon" data-id="${c.id}">${tileHTML(c)}<span class="lm-n">${esc(c.name)}<small>${c.run === "app" ? "Will run in the app" : "Code will run on your Mac"}</small></span></button>`).join("")}` : ""}`;
+}
+function toggleLangMenu(force) {
+  const m = $("#langmenu"), b = $("#langbtn"), open = force != null ? force : !m.classList.contains("open");
+  if (open) { m.innerHTML = langMenuHTML(); const r = b.getBoundingClientRect(); m.style.top = (r.bottom + 6) + "px"; m.style.left = Math.max(12, Math.min(r.left, innerWidth - 332)) + "px"; }
+  m.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+}
+document.addEventListener("pointerdown", e => { if ($("#langmenu").classList.contains("open") && !e.target.closest("#langmenu, #langbtn")) toggleLangMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("#langmenu").classList.contains("open")) toggleLangMenu(false); });
+addEventListener("resize", () => toggleLangMenu(false));
+renderLangBtn();
+if (LANG === "python") { if ($("#pytxt").textContent === "Loading…") $("#pytxt").textContent = "Loading Python…"; }
+else if (LC.run === "mac") { $("#pystat").className = "pystat ok"; $("#pytxt").textContent = "Code runs on your Mac"; }
+else if (RUNNERS[LANG]) { $("#pystat").className = "pystat ok"; $("#pytxt").textContent = LC.name + " ready"; }
 function viewSettings() {
   crumbs(`<b>Settings</b>`);
-  return `<div class="page"><div class="col"><h1>Settings</h1><p class="lede">Your progress lives in this browser. Use export and import to move it to another browser or device.</p>
-  ${installCard()}
+  return `<div class="page"><div class="col"><h1>Settings</h1><p class="lede">${SYNC.token ? "Your progress is saved on this device and synced to your account, so it follows you to every device you sign in on." : "Your progress is saved on this device. Sign in to sync it across your iPad, Mac and phone."}</p>
+  ${accountCard()}
+  <div style="margin-top:12px">${installCard()}</div>
   <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reading size</b><div class="note">Text size for lesson content.</div></div><div class="seg">${[["s", "Small"], ["m", "Medium"], ["l", "Large"]].map(([k, t]) => `<button class="${S.settings.read === k ? "on" : ""}" data-act="readsize" data-k="${k}">${t}</button>`).join("")}</div></div></div>
-  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Back up your progress</b><div class="note">Copy everything (lessons, answers, notes, XP) as text.</div></div><div class="row"><button class="btn sec" data-act="export">Export</button><button class="btn sec" data-act="import">Import</button></div></div></div>
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Back up your progress</b><div class="note">Copy everything, for every language (lessons, answers, notes, XP), as text.</div></div><div class="row"><button class="btn sec" data-act="export">Export</button><button class="btn sec" data-act="import">Import</button></div></div></div>
   <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Keyboard shortcuts</b><div class="note"><kbd>⌘K</kbd> or <kbd>/</kbd> search · <kbd>⌘ Enter</kbd> run code · <kbd>N</kbd> / <kbd>P</kbd> next or previous lesson · <kbd>Esc</kbd> close</div></div></div></div>
-  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reset everything</b><div class="note">Clears all progress in this browser. This can't be undone.</div></div><button class="btn sec" data-act="reset" style="color:var(--bad)">Reset progress</button></div></div></div></div>`;
+  <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reset ${esc(LC.name)} progress</b><div class="note">Clears this course's lessons, answers and scores. XP, streak and other languages are kept. This can't be undone.</div></div><button class="btn sec" data-act="reset" style="color:var(--bad)">Reset course</button></div></div></div></div>`;
 }
-const KEYS = ["pp-done3", "pp-drafts3", "pp-notes", "pp-q", "pp-xp", "pp-days", "pp-best-scores", "pp-settings", "pp-best", "pp-bugs2", "pp-play", "pp-levels-done", "pp-upto"];
+const NOT_EXPORTED = /^pp-(auth|device|lang|sync-(gen|seen|last|dirty|replace))$/;
+function exportKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^pp-/.test(k) && !NOT_EXPORTED.test(k)) out.push(k); } } catch (e) {} return out.sort(); }
+const KEYS = ["pp-done3", "pp-drafts3", "pp-notes", "pp-q", "pp-xp", "pp-days", "pp-best-scores", "pp-settings", "pp-best", "pp-bugs2", "pp-play", "pp-levels-done", "pp-upto", "pp-xp-ledger", "pp-sync-meta"];
 function applyReadSize() { document.documentElement.style.setProperty("--read", {s: "15.5px", m: "17px", l: "19px"}[S.settings.read] || "17px"); }
 
 /* ================= palette ================= */
@@ -1067,6 +1475,7 @@ function renderPal() {
 let ioToc = null;
 function render() {
   const h = location.hash.slice(1) || "home";
+  if (h === "start") { location.href = location.pathname; return; }
   let html, m; curLesson = null;
   if ((m = h.match(/^l(\d+)-(\d+)$/))) { curView = "lesson"; html = viewLesson(+m[1], +m[2] - 1); }
   else if ((m = h.match(/^course(?:-(\d+))?$/))) { curView = "course"; html = viewCourse(m[1] != null ? +m[1] : null); }
@@ -1141,16 +1550,23 @@ document.addEventListener("click", async e => {
     finishRun(false); return;
   }
   if (act === "confirmsubmit") { closeModal(); finishRun(false); return; }
+  if (act === "langmenu") { toggleLangMenu(); return; }
+  if (act === "langsoon") { toggleLangMenu(false); toast(CATALOG_BY[t.dataset.id].name + " is being written now, to the same standard as this course. It will appear here when it's finished."); return; }
   if (act === "closemodalbtn") { closeModal(); return; }
   if (act === "rretry") { const {kind, ref} = RUN; RUN = null; startRun(kind, kind === "quiz" ? +ref : ref); render(); return; }
   if (act === "readsize") { S.settings.read = t.dataset.k; save.settings(); applyReadSize(); render(); return; }
-  if (act === "export") { const data = {}; for (const k of KEYS) data[k] = store.get(k, null); modal(`<h3>Export progress</h3><p class="note">Copy this text and keep it somewhere safe.</p><textarea readonly id="exp">${esc(JSON.stringify(data))}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Close</button><button class="btn" data-act="copyexp">Copy</button></div>`); return; }
+  if (act === "export") { const data = {}; for (const k of exportKeys()) data[k] = RAW.get(k, null); modal(`<h3>Export progress</h3><p class="note">Copy this text and keep it somewhere safe.</p><textarea readonly id="exp">${esc(JSON.stringify(data))}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Close</button><button class="btn" data-act="copyexp">Copy</button></div>`); return; }
   if (act === "copyexp") { try { await navigator.clipboard.writeText($("#exp").value); toast("Copied"); } catch (err) { $("#exp").select(); toast("Select all and copy"); } return; }
   if (act === "import") { modal(`<h3>Import progress</h3><p class="note">Paste exported text. This replaces the progress in this browser.</p><textarea id="imp" placeholder="Paste here"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" data-act="doimport">Import</button></div>`); return; }
-  if (act === "doimport") { try { const data = JSON.parse($("#imp").value); for (const k of KEYS) if (data[k] != null) store.set(k, data[k]); location.reload(); } catch (err) { toast("That text isn't valid progress data"); } return; }
-  if (act === "reset") { modal(`<h3>Reset all progress?</h3><p class="note">Lessons, answers, notes, XP and streaks in this browser will be erased.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" style="background:var(--bad)" data-act="doreset">Reset</button></div>`); return; }
+  if (act === "doimport") { try { const data = JSON.parse($("#imp").value); for (const k of Object.keys(data)) if (/^pp-/.test(k) && !NOT_EXPORTED.test(k) && data[k] != null) RAW.set(k, data[k]); if (!data["pp-xp-ledger"]) store.set("pp-xp-ledger", {[DEVICE]: +data["pp-xp"] || 0}); if (SYNC.token) store.set("pp-sync-replace", true); location.reload(); } catch (err) { toast("That text isn't valid progress data"); } return; }
+  if (act === "reset") { modal(`<h3>Reset ${esc(LC.name)} progress?</h3><p class="note">Your ${esc(LC.name)} lessons, answers, notes, drafts and scores will be erased${SYNC.token ? " on <b>every device signed in to " + esc(SYNC.email) + "</b>" : " on this device"}. XP, your streak and your other languages are kept.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" style="background:var(--bad)" data-act="doreset">Reset</button></div>`); return; }
   if (act === "install" && deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (err) {} deferredInstall = null; render(); return; }
-  if (act === "doreset") { for (const k of KEYS) { try { localStorage.removeItem(k); } catch (err) {} } location.reload(); return; }
+  if (act === "acct-signin" || act === "acct-signup" || act === "acct-recover") { authForm(act.slice(5)); return; }
+  if (act === "sync-now") { syncNow("manual"); return; }
+  if (act === "signout") { modal(`<h3>Sign out?</h3><p class="note">Your progress stays on this device and in your account. This device stops syncing until you sign in again.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" data-act="dosignout">Sign out</button></div>`); return; }
+  if (act === "dosignout") { closeModal(); if (SYNC.dirty) await syncNow("manual"); signOut(); toast("Signed out."); return; }
+  if (act === "copy-rc") { try { await navigator.clipboard.writeText($("#rcode").textContent); t.closest("button").innerHTML = ic("check") + "Copied"; } catch (err) { toast("Select the code and copy it manually."); } return; }
+  if (act === "doreset") { t.disabled = true; if (SYNC.token) { await syncNow("manual"); RAW.set("pp-sync-replace", true); } for (const k of SCOPED) store.del(k); for (const k of Object.keys(syncMeta)) if (k === sk(k.split("@")[0]) && SCOPED.has(k.split("@")[0])) delete syncMeta[k]; RAW.set("pp-sync-meta", syncMeta); location.reload(); return; }
   if (t.dataset.copy || t.dataset.copytext) { const pre = t.parentNode.querySelector("pre"); try { await navigator.clipboard.writeText(pre.textContent); t.textContent = "Copied"; setTimeout(() => t.textContent = "Copy", 1200); } catch (err) { toast("Copy isn't available here"); } }
 });
 document.addEventListener("click", async e => { const b = e.target.closest(".copybtn"); if (b && !b.dataset.act) { const pre = b.parentNode.querySelector("pre"); try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); } catch (err) { toast("Copy isn't available here"); } } });
