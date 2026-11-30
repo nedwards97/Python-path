@@ -807,8 +807,19 @@ function runTS(src, check, stdin, cfg) {
     w.postMessage({id, src, check: check || "", stdin: stdin || "", checkOnErrors: !!(cfg && cfg.f && cfg.f.l && cfg.f.l.checkOnErrors)});
   });
 }
+/* ================= Mac-run courses: show verified output; check what the learner's Mac printed ================= */
+function runNative(id, src, check, stdin, cfg) {
+  if (cfg.on === "lesson" || cfg.on === "bug") {
+    const box = document.getElementById(id + "-mac"), pasted = box ? box.value.replace(/\r/g, "").replace(/\s+$/, "") : "";
+    if (!pasted) return Promise.resolve({out: "", err: {type: "Paste your output", msg: `Copy your code, run it on your Mac with ${COURSE.runCmd || "the command from On your Mac"}, then paste everything it printed into “Output from your Mac” and press Check output again.`, line: null}, ok: null, fb: ""});
+    return runJS("console.log(" + JSON.stringify(pasted) + ");", check ? "const code = " + JSON.stringify(src) + ";\n" + check : "", "");
+  }
+  if (cfg.expect != null) return Promise.resolve({out: cfg.expect, err: null, ok: null, fb: ""});
+  return Promise.resolve({out: "", err: {type: "Runs on your Mac", msg: `Copy this code into ${COURSE.fixedFile || "a file"} on your Mac and run: ${COURSE.runCmd || ""}`, line: null}, ok: null, fb: ""});
+}
 const RUNNERS = {
   typescript: (id, src, check, stdin, cfg) => runTS(src, check, stdin, cfg),
+  ...Object.fromEntries(["java", "c", "cpp", "go", "rust", "php", "ruby", "bash", "kotlin", "swift", "csharp"].map(k => [k, (id, src, check, stdin, cfg) => runNative(id, src, check, stdin, cfg)])),
   htmlcss: (id, src, check, stdin, cfg) => runDOM(id, "", check, src, true).then(r => (r.err || r.out ? r : {...r, out: ""})),
   sql: (id, src, check, stdin, cfg) => runSQL(src, check, cfg),
   python: (id, src, check, stdin) => runPy(src, check, stdin),
@@ -859,18 +870,21 @@ function enhanceCode(root) {
 const stdinFor = {};
 const EDS = {};
 function editorHTML(id, code, o = {}) {
-  EDS[id] = {orig: code, check: o.check || "", on: o.on || "", f: o.f || null, page: o.page != null ? o.page : null, db: o.db || null};
+  EDS[id] = {orig: code, check: o.check || "", on: o.on || "", f: o.f || null, page: o.page != null ? o.page : null, db: o.db || null, expect: o.expect != null ? o.expect : null};
   const inputRe = new RegExp(COURSE.inputRe || "input\\(");
   const n = Math.max(code.split("\n").length, o.min || 4);
+  const mac = LC.run === "mac", paste = mac && (o.on === "lesson" || o.on === "bug");
+  const label = mac ? (o.on === "lesson" || o.on === "bug" ? "Check output" : id === "play" ? "How to run" : "Show output") : (o.label || "Run");
   return `<div class="ed" id="ed-${id}">
-    <div class="ed-top"><span class="fname">${esc(o.name || COURSE.file || "main." + LC.ext)}</span>
+    <div class="ed-top"><span class="fname">${esc(mac && COURSE.fixedFile ? COURSE.fixedFile : (o.name || COURSE.file || "main." + LC.ext))}</span>
       <button class="iconbtn" data-act="copycode" data-id="${id}" title="Copy code" aria-label="Copy code">${ic("copy")}</button>
       <button class="iconbtn" data-act="resetcode" data-id="${id}" title="Reset to the original" aria-label="Reset code">${ic("reset")}</button></div>
     <div class="ed-body"><div class="ed-gut" id="gut-${id}" aria-hidden="true"></div>
       <div class="ed-area"><pre id="hl-${id}" aria-hidden="true"></pre><textarea id="${id}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${esc(o.aria || LC.name + " code editor")}" rows="${n}">${esc(code)}</textarea></div></div>
-    <details class="stdin" ${o.page != null || COURSE.noInput || COURSE.wholePage ? "hidden" : ""} ${inputRe.test(code) || stdinFor[id] ? "open" : ""}><summary>Program input · ${esc(COURSE.inputLabel || "one line per input() call")}</summary><textarea id="${id}-in" spellcheck="false" aria-label="Program input">${esc(stdinFor[id] || "")}</textarea></details>
+    <details class="stdin" ${o.page != null || COURSE.noInput || COURSE.wholePage || mac ? "hidden" : ""} ${inputRe.test(code) || stdinFor[id] ? "open" : ""}><summary>Program input · ${esc(COURSE.inputLabel || "one line per input() call")}</summary><textarea id="${id}-in" spellcheck="false" aria-label="Program input">${esc(stdinFor[id] || "")}</textarea></details>
+    ${paste ? `<details class="stdin macout" open><summary>Output from your Mac · copy the code, run <code>${esc(COURSE.runCmd || "")}</code>, paste what it printed</summary><textarea id="${id}-mac" spellcheck="false" placeholder="Paste the output here" aria-label="Output from your Mac"></textarea></details>` : ""}
     <div class="keys" data-for="${id}" aria-label="${esc(LC.name)} keys">${(COURSE.keys || PYKEYS).map(k => `<button type="button" tabindex="-1" data-k="${esc(k)}" aria-label="${KEYNAMES[k] || "insert " + esc(k)}">${esc(k)}</button>`).join("")}</div>
-    <div class="ed-foot"><button class="btn sm" data-act="run" data-id="${id}">${ic("play")}${esc(o.label || "Run")}</button><span class="hint">⌘ Enter to run · Tab indents</span></div>
+    <div class="ed-foot"><button class="btn sm" data-act="run" data-id="${id}">${ic("play")}${esc(label)}</button><span class="hint">${mac ? (paste ? "Checked against what your Mac printed" : "Output verified with the real compiler") : "⌘ Enter to run · Tab indents"}</span></div>
   </div>${o.page != null || COURSE.wholePage ? `<div class="preview" id="${id}-pv"><iframe sandbox="allow-scripts" title="Page preview" srcdoc="${esc(COURSE.wholePage ? learnerDoc(code) : pageDoc(o.page))}"></iframe></div>` : ""}<div class="out" id="${id}-out" aria-live="polite"></div><div class="msg" id="${id}-msg"></div>`;
 }
 function syncEditor(ta) {
@@ -1023,7 +1037,7 @@ function viewLesson(L, i) {
   html += `<section class="sect" id="s-learn"><div class="prose">${l.b}</div></section>`; secs.push(["learn", "Lesson"]);
   if (l.deeper) html += sec("deeper", "Go deeper", "layers", `<div class="prose">${l.deeper}</div>`);
   if (l.terms) html += sec("terms", "Key terms", "book", `<dl class="terms">${l.terms.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>`);
-  if (l.ex) html += sec("example", "Example", "code", `${l.db && COURSE.schemas && COURSE.schemas[l.db] ? `<details class="stdin schema"><summary>Tables in the ${esc(l.db)} database</summary><pre class="mono" style="margin:0;padding:10px 14px;white-space:pre-wrap;font-size:13px">${esc(COURSE.schemas[l.db])}</pre></details>` : ""}<p class="note" style="margin:0">Run it, then change something and predict the result before running again.</p>${editorHTML("ex", l.ex, {page: l.exPage, db: l.db,name: "example." + LC.ext})}`);
+  if (l.ex) html += sec("example", "Example", "code", `${l.db && COURSE.schemas && COURSE.schemas[l.db] ? `<details class="stdin schema"><summary>Tables in the ${esc(l.db)} database</summary><pre class="mono" style="margin:0;padding:10px 14px;white-space:pre-wrap;font-size:13px">${esc(COURSE.schemas[l.db])}</pre></details>` : ""}<p class="note" style="margin:0">${LC.run === "mac" ? "Predict what it prints, then press Show output (verified with the real compiler). On your Mac, run it and change things." : "Run it, then change something and predict the result before running again."}</p>${editorHTML("ex", l.ex, {page: l.exPage, db: l.db, name: "example." + LC.ext, expect: l.exOut})}`);
   if (l.task) {
     html += sec("task", l.project ? "Build it" : "Your turn", "pen", `<div class="tasks prose" style="font-size:calc(var(--read) - 1px)">${l.task}</div>${editorHTML("task", draft, {page: l.page, db: l.db,label: "Run & check", check: (Array.isArray(l.ck) ? l.ck.join("\n") : l.ck) || "pass", on: "lesson", f, name: "your_turn." + LC.ext, min: 6})}
       <div class="row" style="margin-top:12px">${l.h ? `<button class="btn ghost sm" data-act="reveal" data-target="hint">${ic("bulb")}Hint</button>` : ""}${l.s ? `<button class="btn ghost sm" data-act="reveal" data-target="sol">${ic("code")}Show a solution</button>` : ""}</div>

@@ -42,7 +42,8 @@ window.CATALOG = [
    hl: {style: "c", kw: "break case catch class const continue debugger default delete do else enum export extends finally for function if implements import in instanceof interface let new return super switch this throw try type typeof var void while yield async await of static readonly private protected public abstract declare namespace keyof infer is as satisfies null undefined true false never unknown any",
      bi: "console Math JSON Array Object String Number Boolean Promise Map Set Record Partial Required Readonly Pick Omit ReturnType Awaited string number boolean bigint symbol"}},
 
-  {id: "java", name: "Java", mono: "java", color: "#b07219", status: "building", run: "mac", order: 6,
+  {id: "java", name: "Java", mono: "java", color: "#b07219", status: "ready", run: "mac", order: 6, levels: 8, lessons: 71, questions: 426,
+   files: ["course", "l0", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "curriculum"],
    tagline: "The workhorse of big companies, Android and enterprise software.",
    uses: "Enterprise back ends, Android apps, big data, banking and large systems",
    engine: "Java 21 on your Mac", ext: "java", comment: "//",
