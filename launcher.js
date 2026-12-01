@@ -28,10 +28,10 @@
   const runBadge = c => c.run === "app" ? `<span class="lbadge app">Runs in the app</span>` : `<span class="lbadge mac">Code runs on your Mac</span>`;
   function card(c) {
     const ready = c.status === "ready", done = ready ? doneCount(c.id) : 0, pct = ready && c.lessons ? Math.round(done / c.lessons * 100) : 0;
-    const meta = ready ? `${c.levels} levels · ${c.lessons} lessons · ${c.questions} questions` : "Full course in development";
+    const meta = ready ? `${c.levels} levels · ${c.lessons} lessons · ${c.questions} questions` : "Not written yet";
     const foot = ready
       ? `<div class="lprog"><i style="width:${pct}%"></i></div><div class="lfoot"><span>${done ? `${done} of ${c.lessons} done` : "Not started"}</span><span class="go">${done ? "Continue" : "Start"} →</span></div>`
-      : `<div class="lfoot"><span class="lbadge soon">In development</span><span class="muted">${c.run === "app" ? "Will run in the app" : "Will run on your Mac"}</span></div>`;
+      : `<div class="lfoot"><span class="lbadge soon">Planned</span><span class="muted">${c.run === "app" ? "Will run in the app" : "Will run on your Mac"}</span></div>`;
     const tag = ready ? "a" : "button";
     return `<${tag} class="lcard${ready ? "" : " soon"}" data-run="${c.run}" ${ready ? `href="${openURL(c.id)}"` : `type="button" data-soon="${c.id}"`}>
       <div class="lhead">${tile(c)}<div><div class="lname">${esc(c.name)}</div><div class="lmeta">${meta}</div></div></div>
@@ -79,7 +79,7 @@
     <section>
       <div class="lsec-h"><h2>Not sure where to start?</h2></div>
       <p class="note" style="margin:-6px 0 16px">Pick what you want to build. Each path lists the languages in a sensible order.</p>
-      <div class="lpaths">${PATHS.map(([t, d, ids]) => `<div class="lpath"><b>${esc(t)}</b><p>${esc(d)}</p><div class="lchain">${ids.map(id => { const c = BY[id]; return c.status === "ready" ? `<a href="${openURL(id)}" class="lchip">${tile(c)}${esc(c.name)}</a>` : `<span class="lchip soon" title="In development">${tile(c)}${esc(c.name)}</span>`; }).join('<span class="arrow">→</span>')}</div></div>`).join("")}</div>
+      <div class="lpaths">${PATHS.map(([t, d, ids]) => `<div class="lpath"><b>${esc(t)}</b><p>${esc(d)}</p><div class="lchain">${ids.map(id => { const c = BY[id]; return c.status === "ready" ? `<a href="${openURL(id)}" class="lchip">${tile(c)}${esc(c.name)}</a>` : `<span class="lchip soon" title="Planned">${tile(c)}${esc(c.name)}</span>`; }).join('<span class="arrow">→</span>')}</div></div>`).join("")}</div>
     </section>
     <p class="lfine">Your progress saves on this device and works offline. Sign in from Settings to sync it across your iPad, Mac and phone.</p>
   </main>
@@ -98,7 +98,7 @@
   root.addEventListener("click", e => {
     const b = e.target.closest("[data-soon]"); if (!b) return;
     const c = BY[b.dataset.soon], t = document.createElement("div");
-    t.className = "toast"; t.innerHTML = `<span><b>${esc(c.name)}</b> is being written now, to the same standard as Python. It will appear here, ready to open, as soon as it's finished.</span>`;
+    t.className = "toast"; t.innerHTML = `<span><b>${esc(c.name)}</b> isn't written yet. Every course is published only after all its examples and answers have been run, and this one still needs its compiler set up for checking.</span>`;
     const box = root.querySelector("#ltoasts"); box.innerHTML = ""; box.appendChild(t); setTimeout(() => t.remove(), 5000);
   });
   // Hello, world in every language

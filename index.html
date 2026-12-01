@@ -1439,7 +1439,7 @@ function langMenuHTML() {
   const doneOf = c => (RAW.get(c.id === "python" ? "pp-done3" : "pp-done3@" + c.id, []) || []).length;
   return `<a href="${location.pathname}" role="menuitem">${ic("home")}<span class="lm-n">All courses<small>The Code Path home screen</small></span></a><hr>
     <div class="lm-h">Ready</div>${ready.map(c => `<a href="${courseURL(c.id)}" role="menuitem" class="${c.id === LANG ? "cur" : ""}">${tileHTML(c)}<span class="lm-n">${esc(c.name)}<small>${doneOf(c)}/${c.lessons} lessons${c.id === LANG ? " · current" : ""}</small></span></a>`).join("")}
-    ${soon.length ? `<div class="lm-h">In development</div>${soon.map(c => `<button type="button" role="menuitem" class="soon" data-act="langsoon" data-id="${c.id}">${tileHTML(c)}<span class="lm-n">${esc(c.name)}<small>${c.run === "app" ? "Will run in the app" : "Code will run on your Mac"}</small></span></button>`).join("")}` : ""}`;
+    ${soon.length ? `<div class="lm-h">Planned</div>${soon.map(c => `<button type="button" role="menuitem" class="soon" data-act="langsoon" data-id="${c.id}">${tileHTML(c)}<span class="lm-n">${esc(c.name)}<small>${c.run === "app" ? "Will run in the app" : "Code will run on your Mac"}</small></span></button>`).join("")}` : ""}`;
 }
 function toggleLangMenu(force) {
   const m = $("#langmenu"), b = $("#langbtn"), open = force != null ? force : !m.classList.contains("open");
@@ -1463,6 +1463,7 @@ function viewSettings() {
   <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Keyboard shortcuts</b><div class="note"><kbd>⌘K</kbd> or <kbd>/</kbd> search · <kbd>⌘ Enter</kbd> run code · <kbd>N</kbd> / <kbd>P</kbd> next or previous lesson · <kbd>Esc</kbd> close</div></div></div></div>
   <div class="card flat" style="margin-top:12px"><div class="spread"><div><b>Reset ${esc(LC.name)} progress</b><div class="note">Clears this course's lessons, answers and scores. XP, streak and other languages are kept. This can't be undone.</div></div><button class="btn sec" data-act="reset" style="color:var(--bad)">Reset course</button></div></div></div></div>`;
 }
+function confirmReplace(btn) { if (btn.dataset.armed) return true; btn.dataset.armed = "1"; btn.textContent = "Tap again: this device's extra progress will be lost"; return false; }
 const NOT_EXPORTED = /^pp-(auth|device|lang|sync-(gen|seen|last|dirty|replace))$/;
 function exportKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^pp-/.test(k) && !NOT_EXPORTED.test(k)) out.push(k); } } catch (e) {} return out.sort(); }
 const KEYS = ["pp-done3", "pp-drafts3", "pp-notes", "pp-q", "pp-xp", "pp-days", "pp-best-scores", "pp-settings", "pp-best", "pp-bugs2", "pp-play", "pp-levels-done", "pp-upto", "pp-xp-ledger", "pp-sync-meta"];
@@ -1565,14 +1566,29 @@ document.addEventListener("click", async e => {
   }
   if (act === "confirmsubmit") { closeModal(); finishRun(false); return; }
   if (act === "langmenu") { toggleLangMenu(); return; }
-  if (act === "langsoon") { toggleLangMenu(false); toast(CATALOG_BY[t.dataset.id].name + " is being written now, to the same standard as this course. It will appear here when it's finished."); return; }
+  if (act === "langsoon") { toggleLangMenu(false); toast(CATALOG_BY[t.dataset.id].name + " isn't written yet. Courses are published only after every example and answer has been run."); return; }
   if (act === "closemodalbtn") { closeModal(); return; }
   if (act === "rretry") { const {kind, ref} = RUN; RUN = null; startRun(kind, kind === "quiz" ? +ref : ref); render(); return; }
   if (act === "readsize") { S.settings.read = t.dataset.k; save.settings(); applyReadSize(); render(); return; }
   if (act === "export") { const data = {}; for (const k of exportKeys()) data[k] = RAW.get(k, null); modal(`<h3>Export progress</h3><p class="note">Copy this text and keep it somewhere safe.</p><textarea readonly id="exp">${esc(JSON.stringify(data))}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Close</button><button class="btn" data-act="copyexp">Copy</button></div>`); return; }
   if (act === "copyexp") { try { await navigator.clipboard.writeText($("#exp").value); toast("Copied"); } catch (err) { $("#exp").select(); toast("Select all and copy"); } return; }
-  if (act === "import") { modal(`<h3>Import progress</h3><p class="note">Paste exported text. This replaces the progress in this browser.</p><textarea id="imp" placeholder="Paste here"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" data-act="doimport">Import</button></div>`); return; }
-  if (act === "doimport") { try { const data = JSON.parse($("#imp").value); for (const k of Object.keys(data)) if (/^pp-/.test(k) && !NOT_EXPORTED.test(k) && data[k] != null) RAW.set(k, data[k]); if (!data["pp-xp-ledger"]) store.set("pp-xp-ledger", {[DEVICE]: +data["pp-xp"] || 0}); if (SYNC.token) store.set("pp-sync-replace", true); location.reload(); } catch (err) { toast("That text isn't valid progress data"); } return; }
+  if (act === "import") { modal(`<h3>Import progress</h3><p class="note">Paste exported text. <b>Combine</b> keeps the furthest progress from both copies: every lesson completed on either, the best score for each quiz, the most XP, and the newest version of each draft and note. Nothing you've done on this device is lost.</p><textarea id="imp" placeholder="Paste here"></textarea><div class="row" style="justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn sec" data-act="doimportreplace" title="Overwrites this device with the pasted copy">Replace this device</button><button class="btn" data-act="doimport">Combine</button></div>`); return; }
+  if (act === "doimportreplace") { if (!confirmReplace(t)) return; try { const data = JSON.parse($("#imp").value); for (const k of Object.keys(data)) if (/^pp-/.test(k) && !NOT_EXPORTED.test(k) && data[k] != null) RAW.set(k, data[k]); if (!data["pp-xp-ledger"]) store.set("pp-xp-ledger", {[DEVICE]: +data["pp-xp"] || 0}); if (SYNC.token) store.set("pp-sync-replace", true); location.reload(); } catch (err) { toast("That text isn't valid progress data"); } return; }
+  if (act === "doimport") {
+    // Combine: the same rules as sync, so an older copy can never wind progress back.
+    let data; try { data = JSON.parse($("#imp").value); } catch (err) { data = null; }
+    if (!data || typeof data !== "object" || Array.isArray(data)) { toast("That text isn't valid progress data"); return; }
+    const meta = data["pp-sync-meta"] && typeof data["pp-sync-meta"] === "object" ? data["pp-sync-meta"] : {};
+    const incoming = {keys: {}, meta};
+    for (const k of Object.keys(data)) if (PPMerge.validKey(k) && data[k] != null) incoming.keys[k] = data[k];
+    if (!data["pp-xp-ledger"]) incoming.keys["pp-xp-ledger"] = {[DEVICE]: +data["pp-xp"] || 0};   // pre-ledger export: count it as this device, highest wins
+    const merged = PPMerge.mergeState(localState(), incoming);
+    for (const k of Object.keys(merged.keys)) RAW.set(k, merged.keys[k]);
+    RAW.set("pp-sync-meta", merged.meta);
+    for (const k of Object.keys(data)) if (/^pp-/.test(k) && !NOT_EXPORTED.test(k) && !PPMerge.validKey(k) && !["pp-sync-meta", "pp-xp"].includes(k) && data[k] != null && RAW.get(k, undefined) === undefined) RAW.set(k, data[k]);
+    if (SYNC.token) RAW.set("pp-sync-dirty", true);
+    location.reload(); return;
+  }
   if (act === "reset") { modal(`<h3>Reset ${esc(LC.name)} progress?</h3><p class="note">Your ${esc(LC.name)} lessons, answers, notes, drafts and scores will be erased${SYNC.token ? " on <b>every device signed in to " + esc(SYNC.email) + "</b>" : " on this device"}. XP, your streak and your other languages are kept.</p><div class="row" style="justify-content:flex-end"><button class="btn sec" data-act="closemodalbtn">Cancel</button><button class="btn" style="background:var(--bad)" data-act="doreset">Reset</button></div>`); return; }
   if (act === "install" && deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (err) {} deferredInstall = null; render(); return; }
   if (act === "acct-signin" || act === "acct-signup" || act === "acct-recover") { authForm(act.slice(5)); return; }
